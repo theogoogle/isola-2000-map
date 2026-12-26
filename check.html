@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Bulletin check</title><h1>Bulletin check</h1><pre id="o">running</pre>
+<script>
+(async () => { const o = document.getElementById('o'); o.textContent = '';
+  for (const u of ['https://bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000&lang=fr&isSoir=false&isMarge=false', 'https://bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000&lang=en'])
+    try { const r = await fetch(u, {credentials:'omit', cache:'no-store'}), t = await r.text(); o.textContent += `OK ${r.status} ${t.length} chars, has COMBE GROSSE: ${t.includes('COMBE GROSSE')}, date: ${(t.match(/jour le ([\d/]+ à [\d:]+)/) || [])[1]}\n`; } catch (e) { o.textContent += 'BLOCKED ' + e + '\n'; }
+  o.textContent += 'finished'; })();
+</script>
