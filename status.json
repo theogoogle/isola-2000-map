@@ -1,0 +1,414 @@
+{
+ "at": "2026-12-26T22:11",
+ "items": {
+  "lift": {
+   "TSD COMBE GROSSE": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:05"
+   },
+   "TSF LOMBARDE": {
+    "s": "closed",
+    "a": "09:15",
+    "z": "16:15"
+   },
+   "TK BELVEDERE": {
+    "s": "scheduled",
+    "a": "10:15",
+    "z": "16:50"
+   },
+   "TK CHASTILLON": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:05"
+   },
+   "TK FRONT DE NEIGE": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:10"
+   },
+   "TK GRANDE COMBE": {
+    "s": "closed"
+   },
+   "TAPIS FRONT DE NEIGE": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:15"
+   },
+   "TC MERCANTOUR": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "16:30"
+   },
+   "TSF MARMOTTES": {
+    "s": "scheduled",
+    "a": "09:30",
+    "z": "16:30"
+   },
+   "TK PARCS": {
+    "s": "scheduled",
+    "a": "09:20",
+    "z": "17:15"
+   },
+   "TK PLATEAU": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:50"
+   },
+   "TK ROUBINES": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:05"
+   },
+   "TSD VALETTE": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:45"
+   },
+   "TSF MENE": {
+    "s": "closed",
+    "a": "09:30",
+    "z": "16:00"
+   },
+   "TSF MERLIER": {
+    "s": "scheduled",
+    "a": "09:30",
+    "z": "16:15"
+   },
+   "TSF SISTRON": {
+    "s": "scheduled",
+    "a": "09:30",
+    "z": "15:45"
+   },
+   "TK SAINT SAUVEUR": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:00"
+   },
+   "FUNI EXPRESS": {
+    "s": "scheduled",
+    "a": "08:30",
+    "z": "23:59"
+   }
+  },
+  "piste": {
+   "CHAPELLE": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:00",
+    "g": 1,
+    "c": "green"
+   },
+   "LEVANT": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:05",
+    "g": 1,
+    "c": "green"
+   },
+   "LOUVETEAU": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:05",
+    "g": 1,
+    "c": "green"
+   },
+   "CHEVRETTE": {
+    "s": "closed",
+    "a": "09:15",
+    "z": "16:15",
+    "g": 1,
+    "c": "blue"
+   },
+   "COMBE": {
+    "s": "closed",
+    "g": 1,
+    "c": "blue"
+   },
+   "JO MARTIN": {
+    "s": "closed",
+    "g": 0,
+    "c": "blue"
+   },
+   "LE LAC": {
+    "s": "closed",
+    "a": "09:00",
+    "z": "17:05",
+    "g": 0,
+    "c": "blue"
+   },
+   "MARANO": {
+    "s": "closed",
+    "a": "09:15",
+    "z": "16:50",
+    "g": 1,
+    "c": "blue"
+   },
+   "PETIT PARC": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:50",
+    "g": 1,
+    "c": "blue"
+   },
+   "SIERRA": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:05",
+    "g": 1,
+    "c": "blue"
+   },
+   "BOULEVARD": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:05",
+    "g": 1,
+    "c": "green"
+   },
+   "CHASTILLON": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:05",
+    "g": 1,
+    "c": "green"
+   },
+   "GRAND TOUR": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:50",
+    "g": 1,
+    "c": "green"
+   },
+   "PLATEAU": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:50",
+    "g": 1,
+    "c": "green"
+   },
+   "AVENUE": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "16:40",
+    "g": 1,
+    "c": "blue"
+   },
+   "BAISSE CABANE": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "16:40",
+    "g": 1,
+    "c": "blue"
+   },
+   "CHAMOIS CHAPLAND": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "16:40",
+    "g": 1,
+    "c": "blue"
+   },
+   "COLONEL CUGGIA": {
+    "s": "closed",
+    "a": "09:15",
+    "z": "16:50",
+    "g": 0,
+    "c": "blue"
+   },
+   "ECUREUIL": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:40",
+    "g": 1,
+    "c": "blue"
+   },
+   "GRIZZLI": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:05",
+    "g": 1,
+    "c": "blue"
+   },
+   "PANETTONE": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:50",
+    "g": 1,
+    "c": "blue"
+   },
+   "TETRAS": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "16:40",
+    "g": 1,
+    "c": "blue"
+   },
+   "BLANCHON": {
+    "s": "closed",
+    "a": "09:00",
+    "z": "16:30",
+    "g": 0,
+    "c": "red"
+   },
+   "MELEZES": {
+    "s": "scheduled",
+    "a": "09:20",
+    "z": "17:15",
+    "g": 1,
+    "c": "red"
+   },
+   "PISTE A GEANTS": {
+    "s": "scheduled",
+    "a": "09:20",
+    "z": "17:15",
+    "g": 1,
+    "c": "red"
+   },
+   "SAPINS": {
+    "s": "closed",
+    "a": "09:20",
+    "z": "17:15",
+    "g": 0,
+    "c": "red"
+   },
+   "STADE SLALOM": {
+    "s": "scheduled",
+    "a": "09:20",
+    "z": "17:15",
+    "g": 1,
+    "c": "red"
+   },
+   "ACCES GENISSERIE": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "16:30",
+    "g": 1,
+    "c": "green"
+   },
+   "CLAIRIERE": {
+    "s": "closed",
+    "a": "09:30",
+    "z": "16:00",
+    "g": 1,
+    "c": "blue"
+   },
+   "SAINT SAUVEUR": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:00",
+    "g": 1,
+    "c": "blue"
+   },
+   "VALLON": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:45",
+    "g": 1,
+    "c": "blue"
+   },
+   "VERPS": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:45",
+    "g": 1,
+    "c": "blue"
+   },
+   "BARTAVELLE": {
+    "s": "closed",
+    "a": "09:30",
+    "z": "16:00",
+    "g": 0,
+    "c": "red"
+   },
+   "CALADA": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:45",
+    "g": 0,
+    "c": "red"
+   },
+   "CLOUTAS": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:00",
+    "g": 1,
+    "c": "red"
+   },
+   "GYPAETE": {
+    "s": "scheduled",
+    "a": "09:30",
+    "z": "16:15",
+    "g": 1,
+    "c": "red"
+   },
+   "MERLIER": {
+    "s": "scheduled",
+    "a": "09:30",
+    "z": "16:15",
+    "g": 1,
+    "c": "red"
+   },
+   "MYRTILLES": {
+    "s": "closed",
+    "a": "09:15",
+    "z": "16:45",
+    "g": 0,
+    "c": "red"
+   },
+   "SISTRON": {
+    "s": "scheduled",
+    "a": "09:30",
+    "z": "15:45",
+    "g": 1,
+    "c": "red"
+   },
+   "LOU MESCLUN": {
+    "s": "closed",
+    "a": "09:30",
+    "z": "16:00",
+    "g": 0,
+    "c": "black"
+   },
+   "MORISSET": {
+    "s": "closed",
+    "a": "09:30",
+    "z": "16:00",
+    "g": 0,
+    "c": "black"
+   },
+   "SUPER VALLON": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:00",
+    "g": 0,
+    "c": "black"
+   }
+  },
+  "park": {
+   "MEDIUM PARK": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "16:30",
+    "g": 1
+   },
+   "JIB ZONE": {
+    "s": "closed",
+    "a": "09:00",
+    "z": "16:30",
+    "g": 1
+   },
+   "BOARDERCROSS": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "16:30",
+    "g": 1
+   },
+   "SNOWPARK": {
+    "s": "closed",
+    "a": "09:00",
+    "z": "16:40",
+    "g": 1
+   }
+  }
+ },
+ "read": "2026-12-26T21:11:00.000Z"
+}
