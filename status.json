@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T22:11",
+ "at": "2026-12-26T23:46",
  "items": {
   "lift": {
    "TSD COMBE GROSSE": {
@@ -86,7 +86,7 @@
     "z": "16:00"
    },
    "FUNI EXPRESS": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "08:30",
     "z": "23:59"
    }
@@ -112,6 +112,13 @@
     "z": "17:05",
     "g": 1,
     "c": "green"
+   },
+   "ACCES CHALETS MERCANTOUR": {
+    "s": "scheduled",
+    "a": "09:15",
+    "z": "16:50",
+    "g": 0,
+    "c": "blue"
    },
    "CHEVRETTE": {
     "s": "closed",
@@ -169,6 +176,13 @@
     "s": "scheduled",
     "a": "09:00",
     "z": "17:05",
+    "g": 1,
+    "c": "green"
+   },
+   "FRONT DE NEIGE": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "17:10",
     "g": 1,
     "c": "green"
    },
@@ -260,6 +274,13 @@
     "s": "scheduled",
     "a": "09:20",
     "z": "17:15",
+    "g": 1,
+    "c": "red"
+   },
+   "PISTE DE COMPETITION": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "16:30",
     "g": 1,
     "c": "red"
    },
@@ -384,10 +405,10 @@
    }
   },
   "park": {
-   "MEDIUM PARK": {
-    "s": "scheduled",
+   "FAMILY PARK": {
+    "s": "closed",
     "a": "09:00",
-    "z": "16:30",
+    "z": "17:05",
     "g": 1
    },
    "JIB ZONE": {
@@ -396,7 +417,7 @@
     "z": "16:30",
     "g": 1
    },
-   "BOARDERCROSS": {
+   "MEDIUM PARK": {
     "s": "scheduled",
     "a": "09:00",
     "z": "16:30",
@@ -407,8 +428,14 @@
     "a": "09:00",
     "z": "16:40",
     "g": 1
+   },
+   "BOARDERCROSS": {
+    "s": "scheduled",
+    "a": "09:00",
+    "z": "16:30",
+    "g": 1
    }
   }
  },
- "read": "2026-12-26T21:11:00.000Z"
+ "read": "2026-12-26T22:47:03.250Z"
 }
