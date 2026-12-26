@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Isola 2000 in 3D</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#2a78bd"><meta name="robots" content="noindex"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Isola 2000 in 3D</title>
 <meta name="claude:search" content="Interactive 3D ski map of Isola 2000 in the French Alps, built with three.js. Orbit real terrain at true scale, see summit heights, coloured pistes, moving lifts, roads and buildings, filter by difficulty, open a piste for its vertical, length and gradient profile, or ski down it with a follow camera. A ski plan gives green and blue loops for one hour, two hours or a full day with a child, and arrows show which way each lift runs. White snow relief under a blue sky, with a side list like a resort trail map.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
 <style>
@@ -13,11 +13,12 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 @media(max-width:760px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:60% 40%}#stage{order:-1}}
 #app.wide{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}#app.wide aside{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><div id="app">
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}</style></head><body><div id="app">
 <style>
 aside{display:flex;flex-direction:column;overflow-y:auto;padding:20px 18px 0;border-right:1px solid var(--line)}
 h1{font-size:34px;line-height:1.05;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
 aside>p{margin:0 0 14px;color:var(--mute)}
+#install{align-self:flex-start;flex:none;min-height:44px;padding:0 16px;margin:0 0 12px;border-radius:7px;background:#0a5fb8;color:#fff;font-weight:600}
 .views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .views button{background:var(--ink);color:#fff;border-radius:6px;padding:8px 11px;font-size:15px;font-weight:500}
 .views [data-v="Ski plan"],.views [data-v="My chalet"]{background:var(--sun);color:var(--ink);font-weight:600}.views button:hover{background:var(--sky)}
@@ -45,6 +46,7 @@ aside>p{margin:0 0 14px;color:var(--mute)}
 <aside>
 <h1>Isola 2000</h1>
 <p>Real terrain at true scale, from 1,517 m in the Chastillon valley to 2,938 m on Mont Malinvern.</p>
+<button id="install" hidden>Install as an app</button>
 <div class="views" id="views"></div>
 <div class="chips" id="diff"></div>
 <div class="chips" id="layers"></div>
@@ -1606,19 +1608,25 @@ const meInit = () => { if (me.dot) return; const c = document.createElement('can
   me.dot = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), sizeAttenuation:false, depthTest:false, transparent:true})); me.dot.scale.set(.034, .034, 1); me.dot.renderOrder = 9; scene.add(me.dot);
   me.ring = new THREE.LineLoop(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(64 * 3), 3)), new THREE.LineBasicMaterial({color:0x0a84ff})); me.ring.frustumCulled = false; world.add(me.ring);
   label('me', 'You', 0, 0, 6, 1200, null); me.L = L[L.length - 1]; me.L.free = true; };
-const meFix = p => { const c = p.coords, x = (c.longitude - 7.105) * 79955.261, y = (c.latitude - 44.16) * 111117.049, out = x < 0 || y < 0 || x > WX || y > WY, first = !me.fix;
+const meFix = p => { if (!me.on) return; const c = p.coords, now = Date.now(); if (me.ts && (p.timestamp < me.ts || c.accuracy > me.acc * 3 && now - me.seen < 15000)) return; me.ts = p.timestamp; me.acc = c.accuracy; me.seen = now;
+  const x = (c.longitude - 7.105) * 79955.261, y = (c.latitude - 44.16) * 111117.049, out = x < 0 || y < 0 || x > WX || y > WY, first = !me.fix;
   if (out) { me.fix = null; if (me.dot) me.dot.visible = me.ring.visible = false; if (me.L) me.L.off = true; const d = Math.hypot(x - 4157, y - 2890) / 1000; return meText(`GPS works, but you are ${d < 10 ? d.toFixed(1) : Math.round(d).toLocaleString('en-GB')} km from the village, off this map.`); }
   meInit(); me.fix = {x, y}; me.dot.visible = me.ring.visible = true; me.L.off = false; if (first) me.at = [x, y]; const acc = Math.round(c.accuracy), z = alt(x, y), g2 = me.ring.geometry.attributes.position; Object.assign(me.L, {x, y, z});
   for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2, u = clamp(x + Math.cos(a) * acc, 0, WX), v = clamp(y + Math.sin(a) * acc, 0, WY); g2.setXYZ(i, X(u), alt(u, v) - BASE + 2, Z(v)); } g2.needsUpdate = true;
-  const o = nearest(x, y, clamp(acc + 15, 25, 60)), v = c.speed; meText([o ? (o.t === 'lift' ? `On or near the ${o.n} lift` : `On or near ${o.n}, ${NAMES[o.c].toLowerCase()}`) : 'Off the mapped pistes', fm(z), v > .7 ? Math.round(v * 3.6) + ' km/h' : '', `within ${acc} m`].filter(Boolean).join(', '), o ? (o.t === 'lift' ? LIFT : COL[o.c]) : null);
-  if (first) { me.follow = true; goto(x, y, (ctl.getAzimuthalAngle() * -57.3 + 180 + 360) % 360, 38, 900); } sig = ''; };
-const meErr = e => { if (e.code === 1) { meStop(); meText('Location is blocked. Allow it for this site in your browser settings, then try again.'); } else if (!me.fix) meText('Still looking for a GPS signal…'); };
-const meStop = () => { navigator.geolocation.clearWatch(me.id); me.on = me.follow = false; me.fix = null; if (me.dot) me.dot.visible = me.ring.visible = false; if (me.L) me.L.off = true; if (me.lock) me.lock.release().catch(() => 0); me.lock = null; $('gps').setAttribute('aria-pressed', false); meText(''); sig = ''; };
+  const rough = acc > 80, o = rough ? null : nearest(x, y, clamp(acc + 15, 25, 60)), v = c.speed; meText([o ? (o.t === 'lift' ? `On or near the ${o.n} lift` : `On or near ${o.n}, ${NAMES[o.c].toLowerCase()}`) : rough ? 'Rough position' : 'Off the mapped pistes', rough ? '' : fm(z), v > .7 ? Math.round(v * 3.6) + ' km/h' : '', `within ${acc} m`].filter(Boolean).join(', '), o ? (o.t === 'lift' ? LIFT : COL[o.c]) : null);
+  if (first) { me.follow = true; goto(x, y, (ctl.getAzimuthalAngle() * -57.3 + 180 + 360) % 360, 38, clamp(acc * 4, 900, 6000)); } sig = ''; };
+// A phone indoors often gets no satellite fix, so ask for a quick network position first, then switch to precise GPS.
+// Chrome treats every request on a page as precise once one is, so the two modes take turns rather than run together.
+const meHelp = 'No position yet. Check that Location is on in your phone’s quick settings, and that Chrome may use precise location (Android Settings, Apps, Chrome, Permissions).';
+const meErr = e => { if (!me.on) return; if (e.code === 1) { meStop(); meText('Location is blocked. Tap the icon left of the web address, choose Permissions, allow Location, then try again.'); } else if (!me.fix && !me.ts) { if (e.code === 2 || Date.now() - me.t0 > 24000) meText(meHelp); } };
+const meWatch = fine => { navigator.geolocation.clearWatch(me.id); clearTimeout(me.turn); me.fine = fine; me.id = navigator.geolocation.watchPosition(meFix, meErr, {enableHighAccuracy:fine, maximumAge:fine ? 1000 : 60000, timeout:fine ? 20000 : 12000}); me.turn = setTimeout(() => { if (me.on && !me.ts) { if (Date.now() - me.t0 > 24000) meText(meHelp); meWatch(!fine); } else if (me.on && !fine) meWatch(true); }, fine ? 14000 : 10000); };
+const meStart = () => { Object.assign(me, {on:true, ts:0, acc:0, seen:0, t0:Date.now()}); $('gps').setAttribute('aria-pressed', true); meText('Finding you…'); let went = false; const go = () => { if (!went && me.on) { went = true; meWatch(true); } }; navigator.geolocation.getCurrentPosition(p => { meFix(p); go(); }, e => { meErr(e); go(); }, {enableHighAccuracy:false, maximumAge:300000, timeout:9000}); me.turn = setTimeout(go, 11000); wake(); };
+const meStop = () => { navigator.geolocation.clearWatch(me.id); clearTimeout(me.turn); me.on = me.follow = false; me.fix = null; if (me.dot) me.dot.visible = me.ring.visible = false; if (me.L) me.L.off = true; if (me.lock) me.lock.release().catch(() => 0); me.lock = null; $('gps').setAttribute('aria-pressed', false); meText(''); sig = ''; };
 const wake = async () => { try { if (me.on && navigator.wakeLock && document.visibilityState === 'visible') me.lock = await navigator.wakeLock.request('screen'); } catch (e) {} };
 document.addEventListener('visibilitychange', wake);
 // first press: start. Pressed again after you have moved the map: come back to me. Pressed while following: stop.
 $('gps').hidden = !gpsOk;
-$('gps').onclick = () => { if (!/^http/.test(location.protocol)) return meText('Chrome never gives GPS to a file opened from the phone, so there is no setting to change. Open this page from an https address instead.'); if (!me.on) { me.on = true; $('gps').setAttribute('aria-pressed', true); meText('Looking for a GPS signal…'); me.id = navigator.geolocation.watchPosition(meFix, meErr, {enableHighAccuracy:true, maximumAge:1000, timeout:20000}); wake(); } else if (me.fix && !me.follow) { me.follow = true; me.at = [ctl.target.x + WX / 2, WY / 2 - ctl.target.z]; fly = null; } else meStop(); };
+$('gps').onclick = () => { if (!/^http/.test(location.protocol)) return meText('Chrome never gives GPS to a file opened from the phone, so there is no setting to change. Open this page from an https address instead.'); if (!me.on) meStart(); else if (me.fix && !me.follow) { me.follow = true; me.at = [ctl.target.x + WX / 2, WY / 2 - ctl.target.z]; fly = null; } else meStop(); };
 cv.addEventListener('pointerdown', () => { me.touch = [ctl.target.x, ctl.target.z]; });
 cv.addEventListener('pointerup', () => { if (me.follow && me.touch && Math.hypot(ctl.target.x - me.touch[0], ctl.target.z - me.touch[1]) > 40 && me.panned) me.follow = false; me.panned = false; });
 cv.addEventListener('pointermove', () => { if (fingers.size > 1) me.panned = true; });
@@ -1646,5 +1654,9 @@ const frame = now => {
 };
 load.remove(); window.__map = {me, ctl, hit, alt, openPlan, playLoop, home, route, goto, VIEWS, pick, pistes, lifts, startSki, frame, cam, renderer, stepSki, get ski() { return ski; }}; requestAnimationFrame(frame);
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === '127.0.0.1') navigator.serviceWorker.register('sw.js').catch(() => 0);
+{ let ask = null; const b = document.getElementById('install'); addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; b.hidden = false; }); addEventListener('appinstalled', () => { b.hidden = true; }); b.onclick = async () => { if (!ask) return; ask.prompt(); await ask.userChoice; ask = null; b.hidden = true; }; }
 </script>
 </body></html>
