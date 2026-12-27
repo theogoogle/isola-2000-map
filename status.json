@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T11:48",
+ "at": "2026-12-27T11:50",
  "items": {
   "lift": {
    "TSD COMBE GROSSE": {
@@ -22,8 +22,11 @@
     "a": "09:00",
     "z": "17:05"
    },
-   "TK FRONT DE NEIGE 10:15 - 17:10 ouverture prévue à 10h15": {
-    "s": "on_hold"
+   "TK FRONT DE NEIGE": {
+    "s": "on_hold",
+    "a": "10:15",
+    "z": "17:10",
+    "m": "ouverture prévue à 10h15"
    },
    "TK GRANDE COMBE": {
     "s": "closed"
@@ -435,5 +438,5 @@
    }
   }
  },
- "read": "2026-12-27T10:50:02.566Z"
+ "read": "2026-12-27T10:50:46.946Z"
 }
