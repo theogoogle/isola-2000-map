@@ -1,12 +1,10 @@
 name: Refresh open slopes
-# Twice a day in the ski season: just after the lifts open (09:05) and at noon (12:05), Paris time.
-# Cron runs in UTC, so each time is listed for winter and summer time and the wrong one is skipped.
+# Two bulletins a day in the ski season: after 09:05 (lifts open) and after 12:05 (noon), Paris time.
+# GitHub can start scheduled jobs late or skip them, so this wakes up every 15 minutes from about 08:00 to 14:00
+# and reads the bulletin only if the current slot has not been saved yet.
 on:
   schedule:
-    - cron: '5 8 * 1-4,12 *'
-    - cron: '5 7 * 1-4,12 *'
-    - cron: '5 11 * 1-4,12 *'
-    - cron: '5 10 * 1-4,12 *'
+    - cron: '7,22,37,52 7-12 * 1-4,12 *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -19,25 +17,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Right hour for Paris?
-        id: hour
+      - uses: actions/checkout@v4
+      - name: Is a bulletin due?
+        id: due
         run: |
-          offset=$(TZ=Europe/Paris date +%z)
-          case "${{ github.event.schedule }}/$offset" in
-            "5 8 "*/+0200|"5 11 "*/+0200|"5 7 "*/+0100|"5 10 "*/+0100) echo "go=no" >> "$GITHUB_OUTPUT" ;;
-            *) echo "go=yes" >> "$GITHUB_OUTPUT" ;;
-          esac
-      - if: steps.hour.outputs.go == 'yes'
-        uses: actions/checkout@v4
-      - if: steps.hour.outputs.go == 'yes'
+          git fetch -q origin data
+          last=$(git show FETCH_HEAD:status.json | node -p "Math.floor(Date.parse(JSON.parse(require('fs').readFileSync(0,'utf8')).read)/1000)")
+          now=$(date +%s); go=no
+          for t in 09:05 12:05; do s=$(TZ=Europe/Paris date -d "today $t" +%s); if [ "$now" -ge "$s" ] && [ "$last" -lt "$s" ]; then go=yes; fi; done
+          if [ "${{ github.event_name }}" != schedule ]; then go=yes; fi
+          echo "last read $(TZ=Europe/Paris date -d @$last '+%F %H:%M'), due: $go"; echo "go=$go" >> "$GITHUB_OUTPUT"
+      - if: steps.due.outputs.go == 'yes'
         run: node tools/bulletin.mjs "$RUNNER_TEMP/status.json"
       - name: Save to the data branch
-        if: steps.hour.outputs.go == 'yes'
+        if: steps.due.outputs.go == 'yes'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin data
-          git checkout -f -B data origin/data
+          git checkout -f -B data FETCH_HEAD
           cp "$RUNNER_TEMP/status.json" status.json
           git add status.json
           git diff --cached --quiet || git commit -m "Bulletin $(TZ=Europe/Paris date '+%Y-%m-%d %H:%M')"
