@@ -3,7 +3,7 @@ const CACHE = 'isola-v1', FILES = ['./', 'manifest.webmanifest', 'icon-192.png',
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
-  const r = e.request, u = new URL(r.url); if (r.method !== 'GET') return;
+  const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.pathname.endsWith('/version.json')) return;
   if (r.mode === 'navigate' && u.origin === location.origin) {          // the page: newest version if it answers within 4 seconds, else the saved one
     e.respondWith((async () => {
       const c = await caches.open(CACHE), fresh = fetch(r).then(p => { if (p.ok) c.put('./', p.clone()); return p; });
