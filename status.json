@@ -1,9 +1,9 @@
 {
- "at": "2026-12-26T23:46",
+ "at": "2026-12-27T11:48",
  "items": {
   "lift": {
    "TSD COMBE GROSSE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:05"
    },
@@ -13,55 +13,53 @@
     "z": "16:15"
    },
    "TK BELVEDERE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "10:15",
     "z": "16:50"
    },
    "TK CHASTILLON": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:05"
    },
-   "TK FRONT DE NEIGE": {
-    "s": "scheduled",
-    "a": "09:00",
-    "z": "17:10"
+   "TK FRONT DE NEIGE 10:15 - 17:10 ouverture prévue à 10h15": {
+    "s": "on_hold"
    },
    "TK GRANDE COMBE": {
     "s": "closed"
    },
    "TAPIS FRONT DE NEIGE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:15"
    },
    "TC MERCANTOUR": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:30"
    },
    "TSF MARMOTTES": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:30"
    },
    "TK PARCS": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:20",
     "z": "17:15"
    },
    "TK PLATEAU": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:50"
    },
    "TK ROUBINES": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:05"
    },
    "TSD VALETTE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:45"
    },
@@ -71,50 +69,50 @@
     "z": "16:00"
    },
    "TSF MERLIER": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:15"
    },
    "TSF SISTRON": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "15:45"
    },
    "TK SAINT SAUVEUR": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:00"
    },
    "FUNI EXPRESS": {
     "s": "opened",
     "a": "08:30",
-    "z": "23:59"
+    "z": "22:00"
    }
   },
   "piste": {
    "CHAPELLE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:00",
     "g": 1,
     "c": "green"
    },
    "LEVANT": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:05",
     "g": 1,
     "c": "green"
    },
    "LOUVETEAU": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:05",
     "g": 1,
     "c": "green"
    },
    "ACCES CHALETS MERCANTOUR": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:50",
     "g": 0,
@@ -152,70 +150,70 @@
     "c": "blue"
    },
    "PETIT PARC": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:50",
     "g": 1,
     "c": "blue"
    },
    "SIERRA": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:05",
     "g": 1,
     "c": "blue"
    },
    "BOULEVARD": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:05",
     "g": 1,
     "c": "green"
    },
    "CHASTILLON": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:05",
     "g": 1,
     "c": "green"
    },
    "FRONT DE NEIGE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:10",
     "g": 1,
     "c": "green"
    },
    "GRAND TOUR": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:50",
     "g": 1,
     "c": "green"
    },
    "PLATEAU": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:50",
     "g": 1,
     "c": "green"
    },
    "AVENUE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:40",
     "g": 1,
     "c": "blue"
    },
    "BAISSE CABANE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:40",
     "g": 1,
     "c": "blue"
    },
    "CHAMOIS CHAPLAND": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:40",
     "g": 1,
@@ -229,28 +227,28 @@
     "c": "blue"
    },
    "ECUREUIL": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:40",
     "g": 1,
     "c": "blue"
    },
    "GRIZZLI": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:05",
     "g": 1,
     "c": "blue"
    },
    "PANETTONE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:50",
     "g": 1,
     "c": "blue"
    },
    "TETRAS": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:40",
     "g": 1,
@@ -264,21 +262,21 @@
     "c": "red"
    },
    "MELEZES": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:20",
     "z": "17:15",
     "g": 1,
     "c": "red"
    },
    "PISTE A GEANTS": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:20",
     "z": "17:15",
     "g": 1,
     "c": "red"
    },
    "PISTE DE COMPETITION": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:30",
     "g": 1,
@@ -292,14 +290,14 @@
     "c": "red"
    },
    "STADE SLALOM": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:20",
     "z": "17:15",
     "g": 1,
     "c": "red"
    },
    "ACCES GENISSERIE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:30",
     "g": 1,
@@ -313,21 +311,21 @@
     "c": "blue"
    },
    "SAINT SAUVEUR": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:00",
     "g": 1,
     "c": "blue"
    },
    "VALLON": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:45",
     "g": 1,
     "c": "blue"
    },
    "VERPS": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:45",
     "g": 1,
@@ -341,28 +339,28 @@
     "c": "red"
    },
    "CALADA": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:45",
     "g": 0,
     "c": "red"
    },
    "CLOUTAS": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:00",
     "g": 1,
     "c": "red"
    },
    "GYPAETE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:15",
     "g": 1,
     "c": "red"
    },
    "MERLIER": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:15",
     "g": 1,
@@ -376,7 +374,7 @@
     "c": "red"
    },
    "SISTRON": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "15:45",
     "g": 1,
@@ -397,7 +395,7 @@
     "c": "black"
    },
    "SUPER VALLON": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:00",
     "g": 0,
@@ -418,7 +416,7 @@
     "g": 1
    },
    "MEDIUM PARK": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:30",
     "g": 1
@@ -430,12 +428,12 @@
     "g": 1
    },
    "BOARDERCROSS": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:30",
     "g": 1
    }
   }
  },
- "read": "2026-12-26T22:47:03.250Z"
+ "read": "2026-12-27T10:50:02.566Z"
 }
