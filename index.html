@@ -1297,14 +1297,14 @@ const dated = () => { const d = new Date(bul.at), eve = d.getHours() >= 17, f = 
 const useStatus = j => {
   const look = {lift:{}, piste:{}, park:{}}; for (const k in look) for (const n in j.items[k] || {}) look[k][plain(n)] = j.items[k][n];
   const name = o => { const n = plain(o.n); return o.t === 'lift' ? (o.k === 'Moving carpet' ? 'TAPIS FRONT DE NEIGE' : n === 'FRONT DE NEIGE 1' ? 'FRONT DE NEIGE' : n) : n === 'PARKMEDIUM' ? 'MEDIUM PARK' : n; };
-  for (const o of [...pistes, ...lifts, ...parks]) { const v = look[o.t][name(o)]; delete o.st; delete o.a; delete o.z; delete o.gr; delete o.word; if (!v) continue; o.word = v.s; o.st = v.s === 'opened' || v.s === 'scheduled' ? 1 : 0; if (/^\d\d:\d\d$/.test(v.a) && /^\d\d:\d\d$/.test(v.z)) { o.a = v.a; o.z = v.z; } if (v.g === 0 || v.g === 1) o.gr = v.g; }
+  for (const o of [...pistes, ...lifts, ...parks]) { const v = look[o.t][name(o)]; delete o.st; delete o.a; delete o.z; delete o.gr; delete o.word; delete o.msg; if (!v) continue; o.word = v.s; o.st = v.s === 'opened' || v.s === 'scheduled' ? 1 : 0; if (/^\d\d:\d\d$/.test(v.a) && /^\d\d:\d\d$/.test(v.z)) { o.a = v.a; o.z = v.z; } if (v.g === 0 || v.g === 1) o.gr = v.g; if (typeof v.m === 'string' && o.t !== 'park') o.msg = v.m.slice(0, 160); }
   bul.at = j.at; dated();
 };
 const goodStatus = j => j && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(j.at) && j.items && Object.keys(j.items.piste || {}).length > 20 && Object.keys(j.items.lift || {}).length > 8;
 try { const j = LIVE && JSON.parse(localStorage.getItem('isola-status')); if (goodStatus(j) && j.at > bul.at) useStatus(j); } catch (e) {}
 dated();
 let status = !bul.old, roomy = false;
-const shut = o => status && o.st !== 1, stText = o => o.st === 1 ? (o.word === 'opened' ? 'Open' : 'Due to open') + (o.a ? `, ${o.a} to ${o.z}` : '') : o.st === 0 ? ({delayed:'Delayed', on_hold:'Stopped for now', out_period:'Closed for the season'}[o.word] || 'Closed') : 'Not listed';
+const shut = o => status && o.st !== 1, stText = o => o.st === 1 ? (o.word === 'opened' ? 'Open' : 'Due to open') + (o.a ? `, ${o.a} to ${o.z}` : '') : o.st === 0 ? ({delayed:'Delayed', on_hold:'Stopped for now', out_period:'Closed for the season'}[o.word] || 'Closed') + (o.msg ? '. ' + esc(o.msg) : '') : 'Not listed';
 const line = (p, w, c, dash) => { g.lineWidth = w * S; g.strokeStyle = c; g.setLineDash(dash ? dash.map(d => d * S) : []); g.beginPath(); for (let i = 0; i < p.length; i += 2) g[i ? 'lineTo' : 'moveTo'](p[i] * S, TH - p[i + 1] * S); g.stroke(); };
 const fill = (p, c) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < p.length; i += 2) g[i ? 'lineTo' : 'moveTo'](p[i] * S, TH - p[i + 1] * S); g.fill(); };
 const chevrons = p => { const d = dense(pairs(p), 5); g.setLineDash([]); g.lineWidth = 3.2 * S; g.strokeStyle = '#ffffffdd'; for (let i = 14; i < d.length - 4; i += 26) { const [x, y] = d[i], a = Math.atan2(d[i + 1][1] - d[i - 1][1], d[i + 1][0] - d[i - 1][0]); g.beginPath(); for (const [f, s] of [[-4, 5], [3, 0], [-4, -5]]) g.lineTo((x + Math.cos(a) * f - Math.sin(a) * s) * S, TH - (y + Math.sin(a) * f + Math.cos(a) * s) * S); g.stroke(); } };
@@ -1618,7 +1618,7 @@ try { if (localStorage.getItem('isola-wide')) wide(true); } catch (e) {}
 /* ---------- open and closed ---------- */
 const setStatus = v => { status = v; $('open').setAttribute('aria-pressed', v); $('key').hidden = !v && !roomy; $('keyt').hidden = !v; shutCable.color.set(v ? 0x8b95a3 : 0x6a2bd0); L.forEach(l => { if (l.cls === 'piste' || l.cls === 'lift') l.e.classList.toggle('shut', shut(l.o)); }); paint(); sig = ''; };
 $('open').onclick = () => setStatus(!status);
-const keyText = () => { const n = a => `${a.filter(o => o.st === 1).length} of ${a.length}`; $('keyt').textContent = (bul.old ? 'Out of date. ' : '') + `Coloured: open or due to open, ${bul.day}. Grey: closed or not listed. ${n(pistes)} mapped pistes and ${n(lifts)} lifts. Bulletin of ${bul.when}. `; };
+const keyText = () => { const n = a => `${a.filter(o => o.st === 1).length} of ${a.length}`; const m = new Date(); m.setHours(9, 20, 0, 0); const late = !bul.old && Date.now() > +m && new Date(bul.at) < m.setHours(9, 0, 0, 0); $('keyt').textContent = (bul.old ? 'Out of date. ' : late ? 'This is an earlier forecast: this morning’s update has not arrived yet. ' : '') + `Coloured: open or due to open, ${bul.day}. Grey: closed or not listed. ${n(pistes)} mapped pistes and ${n(lifts)} lifts. Bulletin of ${bul.when}. `; };
 keyText();
 setStatus(status);
 
@@ -1627,7 +1627,7 @@ let asked = 0;
 const refresh = async hand => {
   if (!LIVE || !hand && Date.now() - asked < 3e5) return; asked = Date.now(); const b = $('fresh'); b.disabled = true; b.textContent = 'Checking…'; let say = 'Refresh';
   try { const q = await fetch(LIVE + '?t=' + Math.floor(Date.now() / 6e4), {cache:'no-store', signal:AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined}), j = await q.json(); if (!q.ok || !goodStatus(j)) throw 0;
-    if (j.at >= bul.at) { const newer = j.at > bul.at, wasOld = bul.old; useStatus(j); try { localStorage.setItem('isola-status', JSON.stringify(j)); } catch (e) {} keyText(); setStatus(status || wasOld && !bul.old); rows(); if (sel && !ski) pick(sel, false); if (hand) say = newer ? 'Updated' : 'Already the latest'; } else if (hand) say = 'Already the latest'; }
+    if (j.at >= bul.at) { const newer = j.at > bul.at, wasOld = bul.old; useStatus(j); try { localStorage.setItem('isola-status', JSON.stringify(j)); } catch (e) {} keyText(); setStatus(status || wasOld && !bul.old); rows(); if (sel && !ski) pick(sel, false); if (hand) say = newer ? 'Updated' : 'Nothing newer yet'; } else if (hand) say = 'Nothing newer yet'; }
   catch (e) { say = hand ? 'No connection' : 'Refresh'; if (!hand) asked = 0; }
   b.disabled = false; b.textContent = say; if (say !== 'Refresh') setTimeout(() => { b.textContent = 'Refresh'; }, 3000); };
 $('fresh').hidden = !LIVE; $('fresh').onclick = () => refresh(true);
