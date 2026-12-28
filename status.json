@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T18:07",
+ "at": "2026-12-28T17:44",
  "items": {
   "lift": {
    "TSD COMBE GROSSE": {
@@ -46,9 +46,7 @@
     "z": "16:30"
    },
    "TK PARCS": {
-    "s": "scheduled",
-    "a": "09:20",
-    "z": "17:15"
+    "s": "scheduled"
    },
    "TK PLATEAU": {
     "s": "scheduled",
@@ -71,18 +69,18 @@
     "z": "16:00"
    },
    "TSF MERLIER": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:15"
    },
    "TSF SISTRON": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "15:45",
     "m": "VENT FORT"
    },
    "TK SAINT SAUVEUR": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:00"
    },
@@ -273,8 +271,6 @@
    },
    "PISTE A GEANTS": {
     "s": "scheduled",
-    "a": "09:20",
-    "z": "17:15",
     "g": 1,
     "c": "red"
    },
@@ -314,7 +310,7 @@
     "c": "blue"
    },
    "SAINT SAUVEUR": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:00",
     "g": 1,
@@ -349,21 +345,21 @@
     "c": "red"
    },
    "CLOUTAS": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:00",
     "g": 1,
     "c": "red"
    },
    "GYPAETE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:15",
     "g": 1,
     "c": "red"
    },
    "MERLIER": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:15",
     "g": 1,
@@ -377,7 +373,7 @@
     "c": "red"
    },
    "SISTRON": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "15:45",
     "g": 1,
@@ -398,7 +394,7 @@
     "c": "black"
    },
    "SUPER VALLON": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:00",
     "g": 0,
@@ -438,5 +434,5 @@
    }
   }
  },
- "read": "2026-12-27T17:08:51.612Z"
+ "read": "2026-12-28T16:44:32.641Z"
 }
