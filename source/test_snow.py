@@ -12,7 +12,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=A)
     for r,d,m in(('isola','isola-2000-map','Mercantour'),('tignes','tignes-val-disere-map','Haute-Tarentaise')):
         for nm,vw in(('d',{'width':1300,'height':860}),('m',{'width':400,'height':840})):
-            mob=nm=='m';c=b.new_context(viewport=vw,reduced_motion='reduce',service_workers='block',timezone_id='Europe/Paris',has_touch=mob,is_mobile=mob);g=c.new_page();g.on('pageerror',lambda e:print('PAGE ERROR',e));live={'on':False}
+            mob=nm=='m';c=b.new_context(viewport=vw,reduced_motion='reduce',service_workers='block',timezone_id='Europe/London',has_touch=mob,is_mobile=mob);g=c.new_page();g.on('pageerror',lambda e:print('PAGE ERROR',e));live={'on':False}
             def jina(q):
                 if q.request.method=='OPTIONS':return q.fulfill(status=204,headers=H)
                 q.fulfill(body=TAB%m,headers=H) if live['on'] and 'alti-mag' in q.request.url else q.abort()
@@ -28,5 +28,5 @@ with sync_playwright() as p:
             for q,(vx,vy) in enumerate(((.5,.5),(.12,.5),(.8,.42),(.5,.3))):
                 g.evaluate("__map.goto(%s,60,38,700,true)"%('3300,900' if r=='isola' else '9000,4000'));f();g.mouse.click(bx[0]+bx[2]*vx,bx[1]+bx[3]*vy);f();g.wait_for_timeout(100);f();g.screenshot(path=f'/tmp/sp_{r}_{nm}{q}.png');out.append(g.evaluate("[document.querySelector('.lb.spot').style.visibility,document.getElementById('card').hidden]"))
             print('   tapped snow, label shown:',out);g.evaluate("__map.pick(null)")
-            live['on']=True;g.reload();g.wait_for_function('window.__map',timeout=90000);g.evaluate('window.__hold=true');g.wait_for_function("__map.snow.n[0]===60&&__map.snow.risk",timeout=20000);print('   live:',g.evaluate("[__map.snow.n,__map.snow.s,__map.snow.until,JSON.stringify(__map.snow.risk),__map.snow.limits]"));c.close()
+            live['on']=True;g.reload();g.wait_for_function('window.__map',timeout=90000);g.evaluate('window.__hold=true');g.wait_for_function("__map.snow.n[0]===60&&__map.snow.risk",timeout=20000);print('   live:',g.evaluate("[__map.snow.n,__map.snow.s,__map.snow.until,JSON.stringify(__map.snow.risk),__map.snow.limits]"));g.evaluate("document.querySelector('[data-t=Weather]').click()");print('   risk line:',g.evaluate("document.getElementById('list').innerText.split('off-piste').pop().trim().split('\\n')[0]"),'| resort time',(datetime.datetime.fromisoformat(end)+datetime.timedelta(hours=1)).strftime('%H:%M'));c.close()
     b.close()
