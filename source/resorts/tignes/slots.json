@@ -108,5 +108,6 @@
  "html.mute": "#update{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;min-height:54px;padding:0 22px;border-radius:10px;background:var(--sun);font-weight:700;font-size:17px;box-shadow:0 0 0 3px var(--ink)}\n",
  "html.button": "target=\"_blank\" rel=\"noopener\" ",
  "html.station": "tignes&amp;lang=fr\">Live Tignes bulletin</a>, <a target=\"_blank\" rel=\"noopener\" href=\"https://bulletinv3.lumiplan.pro/bulletin.php?station=val-d-isere&amp;lang=fr\">live Val d’Isère bulletin</a></div>\n<button id=\"update\" hidden>New version ready. Tap to update</button>\n",
- "html.html": ""
+ "html.html": "",
+ "bulletins": "[[\"T:\", \"https://bulletinv3.lumiplan.pro/bulletin.php?station=tignes&lang=fr\"], [\"V:\", \"https://bulletinv3.lumiplan.pro/bulletin.php?station=val-d-isere&lang=fr\"]]"
 }

@@ -19,4 +19,6 @@ Both apps are built from `source/` in this repository. `index.html`, `sw.js` and
 This repository is public. The chalet's street address must not be in it. The private Isola artifact shows it: its `private.json` file holds the values to pass to `--private`. Never commit that file.
 
 ## Opening status
-`tools/bulletin.mjs` and `.github/workflows/bulletin.yml` are separate in each repository because the resorts' bulletins differ. They write `status.json` on the `data` branch.
+The app reads the resorts' bulletin pages live, through the public page reader r.jina.ai (the pages refuse direct reading by other sites): when it opens, when you come back to it after 20 minutes, and with Refresh. `python3 source/test_live.py FOLDER` tests this.
+
+If that fails it uses `status.json` on the `data` branch, written by `tools/bulletin.mjs` and `.github/workflows/bulletin.yml`, which are separate in each repository. GitHub's timer proved unreliable (about one run a day, hours late), so this copy is only a fallback. A change to the page format must be made in `source/core/app.js` and in both `tools/bulletin.mjs`.

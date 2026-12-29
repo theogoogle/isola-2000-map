@@ -108,5 +108,6 @@
  "html.mute": "",
  "html.button": "",
  "html.station": "isola-2000&amp;lang=fr&amp;isSoir=false&amp;isMarge=false\">See the live bulletin</a></div>\n",
- "html.html": "\n"
+ "html.html": "\n",
+ "bulletins": "[[\"\", \"https://bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000&lang=fr&isSoir=false&isMarge=false\"]]"
 }
