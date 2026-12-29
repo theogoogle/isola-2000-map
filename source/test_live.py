@@ -20,7 +20,7 @@ with sync_playwright() as p:
             if q.request.method=='OPTIONS':return q.fulfill(status=204,headers=CORS)
             if not mode['live']:return q.abort()
             u=q.request.url;key='' if r=='isola' else 'T:' if 'station=tignes' in u else 'V:';q.fulfill(body=page(ST[r],key,mode['live']=='shut'),headers={**CORS,'content-type':'text/html; charset=utf-8'})
-        g.route('**/r.jina.ai/**',live);g.route('**/raw.githubusercontent.com/**',lambda q:q.fulfill(body=json.dumps(ST[r]),headers=CORS) if mode['saved'] else q.abort())
+        g.route('**/static.avalanche.report/**',lambda q:q.abort());g.route('**/r.jina.ai/**',live);g.route('**/raw.githubusercontent.com/**',lambda q:q.fulfill(body=json.dumps(ST[r]),headers=CORS) if mode['saved'] else q.abort())
         g.goto(U+d+'/');g.wait_for_function('window.__map',timeout=90000);g.evaluate('window.__hold=true');g.wait_for_function("document.getElementById('fresh').textContent=='Refresh'")
         op=lambda:g.evaluate("[__map.pistes.filter(o=>o.st===1).length,__map.pistes.length,__map.bul.at]")
         def press():g.evaluate("document.getElementById('fresh').click()");g.wait_for_function("!/Checking|^Refresh$/.test(document.getElementById('fresh').textContent)",timeout=30000);t=g.inner_text('#fresh');g.wait_for_timeout(3200);return t

@@ -13,7 +13,7 @@ with sync_playwright() as p:
         for r,d in R.items():
             g=c.new_page();g.on('pageerror',lambda e:print('PAGE ERROR',e))
             g.route('**/raw.githubusercontent.com/**',lambda q:q.fulfill(body=ST['isola' if 'isola' in q.request.url else 'tignes'],headers={'access-control-allow-origin':'*'}))
-            g.route('**/r.jina.ai/**',lambda q:q.abort())
+            g.route('**/static.avalanche.report/**',lambda q:q.abort());g.route('**/r.jina.ai/**',lambda q:q.abort())
             g.goto(U+d+'/');g.wait_for_function('window.__map',timeout=90000);g.evaluate('window.__hold=true');shot=lambda f,g=g:(g.evaluate('__map.frame(performance.now())'),g.screenshot(path=f));print('##',nm,r,g.inner_text('.tally').strip(),'| switches',g.locator('#bar button[aria-pressed]').count())
             for x in g.evaluate("__map.pistes.map(o=>o.n).slice(0,3)"):g.evaluate("n=>[...document.querySelectorAll('.tick')].find(e=>e.getAttribute('aria-label')===n+': skied').click()",x)
             g.click('#left');g.wait_for_timeout(700);print('  ',g.inner_text('.tally').strip(),'| list',g.locator('.tick').count(),'|',g.inner_text('#keyl'));shot(f'/tmp/sk_{r}_{nm}0.png')

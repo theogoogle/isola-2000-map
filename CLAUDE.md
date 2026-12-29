@@ -22,3 +22,9 @@ This repository is public. The chalet's street address must not be in it. The pr
 The app reads the resorts' bulletin pages live, through the public page reader r.jina.ai (the pages refuse direct reading by other sites): when it opens, when you come back to it after 20 minutes, and with Refresh. `python3 source/test_live.py FOLDER` tests this.
 
 If that fails it uses `status.json` on the `data` branch, written by `tools/bulletin.mjs` and `.github/workflows/bulletin.yml`, which are separate in each repository. GitHub's timer proved unreliable (about one run a day, hours late), so this copy is only a fallback. A change to the page format must be made in `source/core/app.js` and in both `tools/bulletin.mjs`.
+
+## Snow cover and weather
+The ground is painted from Météo-France's off-piste snow depths, given at 1,500, 2,000 and 2,500 m on north and on south slopes (`snowDepth`, `snowCover`, `paintSnow` in `source/core/app.js`). The depth needed for full cover (14 cm north, 30 cm south) was set to match the skiable limits in the bulletin of 30 December 2026.
+- Depths: the Alti-Mag massif page through r.jina.ai. Avalanche risk and skiable limits: `static.avalanche.report/eaws_bulletins` (regions FR-23 Mercantour, FR-06 Haute-Tarentaise). Read when the app opens, at most every 3 hours.
+- `snow0` in each `slots.json` holds the starting figures. The Claude artifacts can't fetch, so they show only these.
+- `python3 source/test_snow.py FOLDER` tests this and the Weather tab.

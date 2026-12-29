@@ -10,7 +10,7 @@ with sync_playwright() as p:
     for r,d in(('isola','isola-2000-map'),('tignes','tignes-val-disere-map')):
         for nm,vw in(('d',{'width':1300,'height':860}),('m',{'width':400,'height':840})):
             m=nm=='m';c=b.new_context(viewport=vw,reduced_motion='reduce',service_workers='block',timezone_id='Europe/Paris',has_touch=m,is_mobile=m);g=c.new_page();g.on('pageerror',lambda e:print('PAGE ERROR',e))
-            g.route('**/r.jina.ai/**',lambda q:q.abort());g.route('**/raw.githubusercontent.com/**',lambda q:q.fulfill(body=ST['isola' if 'isola' in q.request.url else 'tignes'],headers={'access-control-allow-origin':'*'}))
+            g.route('**/static.avalanche.report/**',lambda q:q.abort());g.route('**/r.jina.ai/**',lambda q:q.abort());g.route('**/raw.githubusercontent.com/**',lambda q:q.fulfill(body=ST['isola' if 'isola' in q.request.url else 'tignes'],headers={'access-control-allow-origin':'*'}))
             g.goto(U+d+'/');g.wait_for_function('window.__map',timeout=90000);g.evaluate('window.__hold=true')
             f=lambda:g.evaluate('__map.frame(performance.now())')
             def levels():return g.evaluate("""(()=>{const c=document.querySelector('canvas').getBoundingClientRect(),o=[];for(const e of document.querySelectorAll('.lb.lev'))if(e.style.visibility==='visible'){const b=e.getBoundingClientRect(),h=__map.hit(b.left+b.width/2,b.top+b.height/2);o.push([e.textContent,h?Math.round(__map.alt(h.x,h.y)):null]);}return o})()""")

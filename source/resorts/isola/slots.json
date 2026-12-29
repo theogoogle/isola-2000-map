@@ -109,5 +109,7 @@
  "html.button": "",
  "html.station": "isola-2000&amp;lang=fr&amp;isSoir=false&amp;isMarge=false\">See the live bulletin</a></div>\n",
  "html.html": "\n",
- "bulletins": "[[\"\", \"https://bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000&lang=fr&isSoir=false&isMarge=false\"]]"
+ "bulletins": "[[\"\", \"https://bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000&lang=fr&isSoir=false&isMarge=false\"]]",
+ "snow0": "{\"n\": [5, 40, 80], \"s\": [0, 20, 50], \"until\": \"2026-12-30T18:00:00+01:00\", \"limits\": \"on peut encore chausser les skis à partir de 1700/1800 m en ubacs favorables, mais il faut monter au-delà de 2100/2300 m en adrets.\"}",
+ "weather": "{\"massif\": \"Mercantour\", \"region\": \"FR-23\", \"depths\": \"https://www.alti-mag.com/stations/isola-2000/meteo\", \"avalanche\": \"https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche\", \"links\": [[\"Isola 2000\", \"https://meteofrance.com/meteo-montagne/isola/060731\"], [\"Isola at 2,600 m\", \"https://meteofrance.com/meteo-montagne/isola-2600m/060732\"]]}"
 }

@@ -109,5 +109,7 @@
  "html.button": "target=\"_blank\" rel=\"noopener\" ",
  "html.station": "tignes&amp;lang=fr\">Live Tignes bulletin</a>, <a target=\"_blank\" rel=\"noopener\" href=\"https://bulletinv3.lumiplan.pro/bulletin.php?station=val-d-isere&amp;lang=fr\">live Val d’Isère bulletin</a></div>\n<button id=\"update\" hidden>New version ready. Tap to update</button>\n",
  "html.html": "",
- "bulletins": "[[\"T:\", \"https://bulletinv3.lumiplan.pro/bulletin.php?station=tignes&lang=fr\"], [\"V:\", \"https://bulletinv3.lumiplan.pro/bulletin.php?station=val-d-isere&lang=fr\"]]"
+ "bulletins": "[[\"T:\", \"https://bulletinv3.lumiplan.pro/bulletin.php?station=tignes&lang=fr\"], [\"V:\", \"https://bulletinv3.lumiplan.pro/bulletin.php?station=val-d-isere&lang=fr\"]]",
+ "snow0": "{\"n\": [25, 100, 130], \"s\": [15, 80, 100], \"until\": \"2026-12-30T18:00:00+01:00\", \"limits\": \"vers 1300/1400 m en nord, plutôt 1500/1600 m en sud.\"}",
+ "weather": "{\"massif\": \"Haute-Tarentaise\", \"region\": \"FR-06\", \"depths\": \"https://www.alti-mag.com/stations/tignes/meteo\", \"avalanche\": \"https://meteofrance.com/meteo-montagne/alpes-du-nord/risques-avalanche\", \"links\": [[\"Tignes\", \"https://meteofrance.com/meteo-montagne/tignes/732961\"], [\"Tignes at 3,500 m\", \"https://meteofrance.com/meteo-montagne/tignes-3500m/732962\"], [\"Val d’Isère\", \"https://meteofrance.com/meteo-montagne/val-d-isere/733041\"], [\"Val d’Isère at 3,500 m\", \"https://meteofrance.com/meteo-montagne/val-d-isere-3500m/733042\"]]}"
 }
