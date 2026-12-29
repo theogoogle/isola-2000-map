@@ -28,3 +28,6 @@ The ground is painted from Météo-France's off-piste snow depths, given at 1,50
 - Depths: the Alti-Mag massif page through r.jina.ai. Avalanche risk and skiable limits: `static.avalanche.report/eaws_bulletins` (regions FR-23 Mercantour, FR-06 Haute-Tarentaise). Read when the app opens, at most every 3 hours.
 - `snow0` in each `slots.json` holds the starting figures. The Claude artifacts can't fetch, so they show only these.
 - `python3 source/test_snow.py FOLDER` tests this and the Weather tab.
+
+## Planned lifts
+`next` in each `slots.json` lists lifts due to be replaced, removed or added, each with a source link. They show under "Planned lifts" in the Lifts tab and on the lift's own card; `tag` also puts a label on the map. Researched by hand on 29 December 2026: when updating, change the "Checked on" date in `rows` in `source/core/app.js`. `python3 source/test_next.py FOLDER` tests this.
