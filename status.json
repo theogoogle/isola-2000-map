@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T14:29",
+ "at": "2026-12-30T15:57",
  "items": {
   "lift": {
    "TSD COMBE GROSSE": {
@@ -21,7 +21,7 @@
     "z": "17:05"
    },
    "TK FRONT DE NEIGE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "17:10"
    },
@@ -44,7 +44,9 @@
     "z": "16:30"
    },
    "TK PARCS": {
-    "s": "scheduled"
+    "s": "opened",
+    "a": "09:20",
+    "z": "17:15"
    },
    "TK PLATEAU": {
     "s": "opened",
@@ -72,10 +74,9 @@
     "z": "16:15"
    },
    "TSF SISTRON": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:30",
-    "z": "15:45",
-    "m": "VENT FORT"
+    "z": "15:45"
    },
    "TK SAINT SAUVEUR": {
     "s": "opened",
@@ -89,13 +90,6 @@
    }
   },
   "piste": {
-   "CHAPELLE": {
-    "s": "opened",
-    "a": "09:00",
-    "z": "17:00",
-    "g": 1,
-    "c": "green"
-   },
    "LEVANT": {
     "s": "opened",
     "a": "09:00",
@@ -115,6 +109,13 @@
     "a": "09:15",
     "z": "16:50",
     "g": 0,
+    "c": "blue"
+   },
+   "CHAPELLE": {
+    "s": "opened",
+    "a": "09:00",
+    "z": "17:00",
+    "g": 1,
     "c": "blue"
    },
    "CHEVRETTE": {
@@ -263,7 +264,9 @@
     "c": "red"
    },
    "PISTE A GEANTS": {
-    "s": "scheduled",
+    "s": "opened",
+    "a": "09:20",
+    "z": "17:15",
     "g": 1,
     "c": "red"
    },
@@ -363,7 +366,7 @@
     "c": "red"
    },
    "SISTRON": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:30",
     "z": "15:45",
     "g": 1,
@@ -407,19 +410,24 @@
     "z": "16:30",
     "g": 1
    },
-   "SNOWPARK": {
-    "s": "closed",
-    "a": "09:00",
-    "z": "16:40",
-    "g": 1
-   },
    "BOARDERCROSS": {
     "s": "opened",
     "a": "09:00",
     "z": "16:30",
     "g": 1
+   },
+   "LIGNE L": {
+    "s": "closed",
+    "a": "09:00",
+    "z": "16:40",
+    "g": 1
+   },
+   "LIGNE XL": {
+    "s": "closed",
+    "a": "09:00",
+    "z": "16:40"
    }
   }
  },
- "read": "2026-12-29T13:31:20.987Z"
+ "read": "2026-12-30T14:59:02.905Z"
 }
