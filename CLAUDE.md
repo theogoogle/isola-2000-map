@@ -13,7 +13,7 @@ Where it lives:
 
 All of it is built from `source/` in this repository. `index.html`, `sw.js`, `version.json` and the resort folders at the root are build output: never edit them by hand.
 
-- `source/core/`: shared code (`app.js` with `air.js`, `sun.js`, `lifts.js` and `weather.js` put in at the `/*<name.js>*/` marks, all in one scope, so names must not clash; `index.html`, `pages.js`, `sw.js`, `loader.html` for the artifact). Write features here once. `⟦name⟧` marks a value that differs per resort. Many lines are very long: never add a `//` comment in the middle of one.
+- `source/core/`: shared code (`app.js` with `air.js`, `sun.js`, `lifts.js`, `weather.js` and `gaze.js` put in at the `/*<name.js>*/` marks, all in one scope, so names must not clash; `index.html`, `pages.js`, `sw.js`, `loader.html` for the artifact). Write features here once. `⟦name⟧` marks a value that differs per resort. Many lines are very long: never add a `//` comment in the middle of one.
 - `source/resorts/<r>/`: `slots.json` (the values) and the map data. For auron, colmiane, valberg and flachau, `slots.json` is written by `source/data/slots.py`: edit that, not the json.
 - Browser storage keys start with `⟦id⟧-`, because all apps live on the same address. Ticks and favourites are therefore shared between the older Tignes app and the one app.
 
@@ -58,7 +58,10 @@ The ground is painted from Météo-France's off-piste snow depths, given at 1,50
 
 ## Sky, sun and shade
 - `air.js`: sun, moon and stars from the date and the resort's position (sun within 0.02° of NREL's algorithm). `weather.js`, `setAir()`: the one place that sets all light, from the shown time and the weather.
+- The sky (`air.js`): `airLut` works out the clear-sky colours for the sun's height (scattering, haze, ozone); the dome, stars, moon and cloud layer are drawn in that order. `planetAt` gives Venus, Mars, Jupiter and Saturn. Moon and planets are within 0.15° of astropy. On the map the sky tips with the camera and the sun and moon are drawn lower than they are (`lower`), so that they stay in sight; in the sky view everything is at its true height.
+- `gaze.js`: the sky view (`startGaze`), from the top of an open lift near the middle of the map or from My place, with the day's paths of sun and moon and the mountains around (`farM`, from `wide`); and the sun and moon pointers (`stepTips`).
 - `sun.js`: `castFor` sweeps the terrain away from the sun, after the wider terrain (`wide` in `resort.json`: 160 m cells, 20 km around, from Terrain Tiles by `source/data/wide.py`). `sunny` answers for one point; `sunCurve` gives a piste's sun hours. Everything is shown in resort time (`TZ`).
 - The slider sets `off`, in minutes from now, up to 12 h each way. 0 is live.
+- Clouds: `AIR.cloud` is the share of the sky covered at the shown time (null when unknown or switched off), `AIR.beam` how much direct sun is left: at 0 no shadow is cast. `cloudAt` gives the hours of a piste card. Percentages stay the geometry; the text says when clouds hide the sun.
 - Open-Meteo: `readWx` asks for the bottom, middle and top of the lifts, now and by the hour. `wxFor` picks the hour shown. `digest` finds the rain and snow limit from the wet-bulb temperature. The Claude artifacts can't fetch, so they show sun and shade but no weather.
 - `python3 source/test_sky.py FOLDER` tests all this against separate calculations. `window.__now` sets the clock in tests.
