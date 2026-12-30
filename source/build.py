@@ -13,6 +13,9 @@ A=sys.argv[1:];priv=json.load(open(A[A.index('--private')+1])) if '--private' in
 repos=dict(zip(('isola','tignes'),A[A.index('--repos')+1:A.index('--repos')+3])) if '--repos' in A else {}
 RES=('isola','auron','colmiane','valberg','tignes','flachau');SAVED={'isola':'isola-2000-map','tignes':'tignes-val-disere-map'}   # these two also have a copy of the bulletin saved by GitHub
 VAR={'isola':'ISOLA_STATUS','tignes':'TIGNES_STATUS'};DATA=('terrain.json','forest.json','resort.json','status.json')
+def app():
+    # app.js with its parts put in where it says /*<name.js>*/
+    return re.sub(r'/\*<(\w+\.js)>\*/',lambda m:rd('core',m[1]).rstrip(),rd('core','app.js'))
 def fill(s,v):
     s=re.sub(r'⟦([^⟧]+)⟧',lambda m:v[m.group(1)],s);assert '⟦' not in s;return s
 def lib():
@@ -44,12 +47,12 @@ def main():
     for r in RES:
         v=json.loads(rd('resorts',r,'slots.json'));mine=priv.get(r,{});vp={**v,**mine.get('slots',{})}
         data={f:rd('resorts',r,f) for f in DATA if os.path.exists(P('resorts',r,f))}
-        html=fill(rd('core','index.html'),vp)[:-1];js=fill(rd('core','app.js'),vp)[:-1]
+        html=fill(rd('core','index.html'),vp)[:-1];js=fill(app(),vp)[:-1]
         cd={f:(once(t,'"t":"home",','"t":"home","a":'+json.dumps(mine['home'],ensure_ascii=False)+',') if f=='resort.json' and mine.get('home') else t) for f,t in data.items()}
         for d in([f'claude/{r}']+(['tignes-claude'] if r=='tignes' else [])):
             for f,t in cd.items():put(d,f,t)
             put(d,'app.js',js);put(d,'page.html' if d!='tignes-claude' else 'index.html',html)
-        hp,jp=fill(rd('core','index.html'),v)[:-1],fill(rd('core','app.js'),v)[:-1];sub='' if r=='isola' else r+'/'
+        hp,jp=fill(rd('core','index.html'),v)[:-1],fill(app(),v)[:-1];sub='' if r=='isola' else r+'/'
         h,ver=pages(r,hp,jp,data,'./' if r=='isola' else '../','' if r=='isola' else '../');put('app',sub+'index.html',h);put('app',sub+'version.json',json.dumps({'v':ver})+'\n');print(r,ver,len(h))
         if r=='tignes':h,ver=pages(r,hp,jp,data,'../isola-2000-map/');put('tignes-only','index.html',h);put('tignes-only','version.json',json.dumps({'v':ver})+'\n')
     put('app','sw.js',rd('core','sw.js').replace('⟦id⟧','isola'));put('tignes-only','sw.js',rd('core','sw.js').replace('⟦id⟧','tignes'));put('claude','index.html',rd('core','loader.html'))

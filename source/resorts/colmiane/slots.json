@@ -1,6 +1,6 @@
 {
  "js.NX": "497, NY = 489, WX = 4967.61, WY = 4888.99",
- "js.json": "779102, 'forest.json':24737, 'resort.json':213053, 'status.json':926}; let got = 0;\nconst total = Object.values(sizes).reduce((x, y) => x + y),",
+ "js.json": "779102, 'forest.json':24737, 'resort.json':292401, 'status.json':926}; let got = 0;\nconst total = Object.values(sizes).reduce((x, y) => x + y),",
  "js.Error": " + ' ' + r.status); ",
  "js.textContent": "'Loading the mountain… ' + ",
  "js.round": "total * 100)) + '%'",

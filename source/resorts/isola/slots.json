@@ -1,9 +1,9 @@
 {
  "js.NX": "480, NY = 386, WX = 7195.97, WY = 5778.09",
- "js.json": "601e3, 'forest.json':24e3, 'resort.json':418e3}; let got = 0;\nconst",
+ "js.json": "601e3, 'forest.json':24e3, 'resort.json':503e3}; let got = 0;\nconst",
  "js.Error": ");\n  if (!r.body) return r.json();\n  ",
  "js.textContent": "`Loading the mountain… ${",
- "js.round": "8520))}%`",
+ "js.round": "11280))}%`",
  "js.text": "\n};\nlet terr, forest, data;\ntry { [terr, forest, data",
  "js.guess": "true",
  "js.home": "guess:false",

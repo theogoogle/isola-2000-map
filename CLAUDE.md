@@ -13,7 +13,7 @@ Where it lives:
 
 All of it is built from `source/` in this repository. `index.html`, `sw.js`, `version.json` and the resort folders at the root are build output: never edit them by hand.
 
-- `source/core/`: shared code (`app.js`, `index.html`, `pages.js`, `sw.js`, `loader.html` for the artifact). Write features here once. `⟦name⟧` marks a value that differs per resort. Many lines are very long: never add a `//` comment in the middle of one.
+- `source/core/`: shared code (`app.js` with `air.js`, `sun.js`, `lifts.js` and `weather.js` put in at the `/*<name.js>*/` marks, all in one scope, so names must not clash; `index.html`, `pages.js`, `sw.js`, `loader.html` for the artifact). Write features here once. `⟦name⟧` marks a value that differs per resort. Many lines are very long: never add a `//` comment in the middle of one.
 - `source/resorts/<r>/`: `slots.json` (the values) and the map data. For auron, colmiane, valberg and flachau, `slots.json` is written by `source/data/slots.py`: edit that, not the json.
 - Browser storage keys start with `⟦id⟧-`, because all apps live on the same address. Ticks and favourites are therefore shared between the older Tignes app and the one app.
 
@@ -25,7 +25,7 @@ All of it is built from `source/` in this repository. `index.html`, `sw.js`, `ve
 5. Push both repositories, then publish `source/out/claude/` and `source/out/tignes-claude/` to the two artifacts.
 
 ## Adding a resort
-`source/data/`: `config.py` (official names, colours, bulletin keys, planner settings), then `bake.py RESORT RAW`, `plan.py RESORT`, `views.py RESORT RAW`, in that order, then `slots.py`. RAW holds elevation and map extracts (IGN RGE ALTI and BD TOPO in France, OpenStreetMap, Terrain Tiles in Austria), which are not in the repository. Add the id to `RES` in `build.py`, `RESORTS` in `core/app.js`, the redirect in `build.py` and the list in `core/loader.html`.
+`source/data/`: `config.py` (official names, colours, bulletin keys, planner settings), then `bake.py RESORT RAW`, `plan.py RESORT`, `views.py RESORT RAW`, `lifts.py` (seats, bubbles, button or T-bar, tunnels), `wide.py` (mountains around the map), in that order, then `slots.py`. RAW holds elevation and map extracts (IGN RGE ALTI and BD TOPO in France, OpenStreetMap, Terrain Tiles in Austria), which are not in the repository. Add the id to `RES` in `build.py`, `RESORTS` in `core/app.js`, the redirect in `build.py` and the list in `core/loader.html`.
 
 ## Privacy
 This repository is public. The chalet's street address must not be in it. The private Isola artifact shows it: its `private.json` file holds the values to pass to `--private`. Never commit that file.
@@ -52,3 +52,13 @@ The ground is painted from Météo-France's off-piste snow depths, given at 1,50
 
 ## Planned lifts
 `next` in each `slots.json` lists lifts due to be replaced, removed or added, each with a source link. They show under "Planned lifts" in the Lifts tab and on the lift's own card; `tag` also puts a label on the map. Researched by hand on 29 and 30 December 2026: when updating, change `checked` in the slots. Nothing was found for La Colmiane and Valberg. `python3 source/test_next.py FOLDER` tests this.
+
+## Lifts
+`source/core/lifts.js`: one small model per kind, drawn in pools. Full detail within 900 m of the camera, a few boxes beyond that; pylons thin out with distance (`thinLifts`). Lifts stand still and empty at night. `source/data/lifts.py` adds `occ` (seats), `bub`, `dt` (p button, t T-bar, r rope), `tun`, `tr` to `resort.json`: run it again after `bake.py`.
+
+## Sky, sun and shade
+- `air.js`: sun, moon and stars from the date and the resort's position (sun within 0.02° of NREL's algorithm). `weather.js`, `setAir()`: the one place that sets all light, from the shown time and the weather.
+- `sun.js`: `castFor` sweeps the terrain away from the sun, after the wider terrain (`wide` in `resort.json`: 160 m cells, 20 km around, from Terrain Tiles by `source/data/wide.py`). `sunny` answers for one point; `sunCurve` gives a piste's sun hours. Everything is shown in resort time (`TZ`).
+- The slider sets `off`, in minutes from now, up to 12 h each way. 0 is live.
+- Open-Meteo: `readWx` asks for the bottom, middle and top of the lifts, now and by the hour. `wxFor` picks the hour shown. `digest` finds the rain and snow limit from the wet-bulb temperature. The Claude artifacts can't fetch, so they show sun and shade but no weather.
+- `python3 source/test_sky.py FOLDER` tests all this against separate calculations. `window.__now` sets the clock in tests.

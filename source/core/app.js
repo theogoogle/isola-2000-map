@@ -50,11 +50,12 @@ const cv = renderer.domElement, scene = new THREE.Scene(), world = new THREE.Gro
 scene.fog = new THREE.Fog(0xcfe5f3, ⟦js.THREE⟧);
 const cam = new THREE.PerspectiveCamera(42, 1, 6, ⟦js.PerspectiveCamera⟧);
 const ctl = new THREE.OrbitControls(cam, cv);
-Object.assign(ctl, {enableDamping:!calm, dampingFactor:.09, screenSpacePanning:false, minDistance:90, maxDistance:⟦js.maxDistance⟧, maxPolarAngle:1.5, zoomSpeed:1.1});
-const SUN = new THREE.Vector3(Math.sin(1.75), .72, -Math.cos(1.75)).normalize();   // low sun from the east
-const sunL = new THREE.DirectionalLight(0xfff4e2, .6); sunL.position.copy(SUN); scene.add(sunL, new THREE.HemisphereLight(0xeef5ff, 0xc3cedb, .82));
+Object.assign(ctl, {enableDamping:!calm, dampingFactor:.09, screenSpacePanning:false, minDistance:26, maxDistance:⟦js.maxDistance⟧, maxPolarAngle:1.5, zoomSpeed:1.1});
+const sunL = new THREE.DirectionalLight(0xfff4e2, .6), hemi = new THREE.HemisphereLight(0xeef5ff, 0xc3cedb, .82); sunL.position.set(.5, 1, .2); scene.add(sunL, hemi);
 let EX = 1;
+/*<air.js>*/
 
+/*<sun.js>*/
 /* ---------- terrain ---------- */
 const TW = ⟦js.TW⟧, S = TW / WX, TH = Math.round(WY * S);
 const relief = {slope:new Float32Array(NX * NY), north:new Float32Array(NX * NY), col:null};
@@ -67,32 +68,32 @@ tex.premultiplyAlpha = true; tex.anisotropy = Math.min(8, renderer.capabilities.
   for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
     const k = j * NX + i, x = (i + .5) * cx, y = WY - (j + .5) * cy, h = H[k];
     pos.set([X(x), h - BASE, Z(y)], k * 3); uv.set([x / WX, y / WY], k * 2);
-    const gx = (at(i + 1, j) - at(i - 1, j)) / (2 * cx), gz = (at(i, j + 1) - at(i, j - 1)) / (2 * cy), l = Math.hypot(gx, 1, gz);
-    let d = Math.max(0, (-gx * SUN.x + SUN.y - gz * SUN.z) / l);
-    if (d > 0) {                                                                    // cast shadow with a soft edge: walk towards the sun
-      let clear = 30; const f = cx * SUN.y / Math.hypot(SUN.x, SUN.z), ux = SUN.x / Math.hypot(SUN.x, SUN.z), uz = SUN.z / Math.hypot(SUN.x, SUN.z);
-      for (let s = 2; s < 110; s += s < 24 ? 1 : 3) { const top = h + s * f; if (top > ⟦js.top⟧ || clear < -25) break; const u = clamp(i + s * ux, 0, NX - 1.01), v = clamp(j + s * uz, 0, NY - 1.01), a = u | 0, b = v | 0, p = u - a, q = v - b, m = b * NX + a; clear = Math.min(clear, top - lerp(lerp(H[m], H[m + 1], p), lerp(H[m + NX], H[m + NX + 1], p), q)); }
-      d *= clamp((clear + 25) / 50, 0, 1);
-    }
-    lit[k] = Math.min(1, d * 1.3);
+    const gx = (at(i + 1, j) - at(i - 1, j)) / (2 * cx), gz = (at(i, j + 1) - at(i, j - 1)) / (2 * cy);
     const steep = Math.hypot(gx, gz), slope = Math.atan(steep) * 57.3; relief.slope[k] = slope; relief.north[k] = steep > .001 ? clamp(steep / .3, 0, 1) * gz / steep : 0; const nz = Math.sin(i * 12.9 + j * 78.2) * 43758.5, r = nz - Math.floor(nz);
     const rock = clamp((slope - 37 + r * 8) / 12, 0, .85), c = F[k] ? [.68, .76, .75] : [.965, .98, 1];
     col.set([lerp(c[0], .55, rock), lerp(c[1], .53, rock), lerp(c[2], .53, rock)], k * 3);
   }
-  const soft = lit.slice();
-  for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++) { const k = j * NX + i; soft[k] = (lit[k] * 4 + lit[k - 1] + lit[k + 1] + lit[k - NX] + lit[k + NX]) / 8; }
+  /* how squarely each spot faces the light, and whether anything stands in between (sun.js) */
+  const face = new Float32Array(n), litA = new THREE.BufferAttribute(face, 1), cast = new Float32Array(n).fill(9), castA = new THREE.BufferAttribute(cast, 1), nor = new Float32Array(n * 2); relief.cast = cast;
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const k = j * NX + i; nor[k * 2] = (at(i + 1, j) - at(i - 1, j)) / (2 * cx); nor[k * 2 + 1] = (at(i, j + 1) - at(i, j - 1)) / (2 * cy); }
+  relief.light = (D, real) => {
+    const q = 1.3 / Math.max(.45, Math.sqrt(Math.max(0, D.y))); for (let k = 0; k < n; k++) { const a = nor[k * 2], b = nor[k * 2 + 1], d = (D.y - a * D.x - b * D.z) / Math.sqrt(1 + a * a + b * b); face[k] = d <= 0 ? 0 : Math.min(1, d * q); }
+    if (real) castFor(D, cast); else cast.fill(9);
+    const t = castT.image.data; for (let k = 0; k < n; k++) t[k] = clamp(cast[k] * 127 + 128, 0, 255); castT.needsUpdate = litA.needsUpdate = castA.needsUpdate = true; };
   const idx = new Uint32Array((NX - 1) * (NY - 1) * 6); let q = 0;
   for (let j = 0; j < NY - 1; j++) for (let i = 0; i < NX - 1; i++) { const a = j * NX + i; idx.set([a, a + NX, a + 1, a + 1, a + NX, a + NX + 1], q); q += 6; }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-  relief.col = new THREE.BufferAttribute(col, 3); geo.setAttribute('color', relief.col); geo.setAttribute('lit', new THREE.BufferAttribute(soft, 1)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  relief.col = new THREE.BufferAttribute(col, 3); geo.setAttribute('color', relief.col); geo.setAttribute('lit', litA); geo.setAttribute('clearing', castA); geo.setIndex(new THREE.BufferAttribute(idx, 1));
   const mat = new THREE.MeshBasicMaterial({vertexColors:true, map:tex});
   mat.onBeforeCompile = s => {
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float lit;varying float vLit;varying float vAlt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLit=lit;vAlt=position.y;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLit;varying float vAlt;float ln(float v,float w){float f=fwidth(v);float d=abs(fract(v-.5)-.5)/max(f,1e-5);return (1.-smoothstep(w*.5,w*.5+1.,d))*(1.-smoothstep(.12,.4,f));}')
+    Object.assign(s.uniforms, {uNight:AIR.night, uShade:AIR.shade, uSunC:AIR.sun, uPS:AIR.pShade, uPL:AIR.pSun, uLine:AIR.line, uWet:AIR.wet, uGlow:AIR.glow});
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float lit,clearing;varying float vLit,vCast,vAlt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLit=lit;vCast=clearing;vAlt=position.y;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLit,vCast,vAlt;uniform float uNight,uLine,uWet;uniform vec3 uShade,uSunC,uPS,uPL;uniform sampler2D uGlow;float ln(float v,float w){float f=fwidth(v);float d=abs(fract(v-.5)-.5)/max(f,1e-5);return (1.-smoothstep(w*.5,w*.5+1.,d))*(1.-smoothstep(.12,.4,f));}')
       .replace('#include <map_fragment>', 'vec4 t=texture2D(map,vUv);')
       .replace('#include <color_fragment>', `vec3 b=vColor;b=mix(b,vec3(.36,.47,.62),ln((vAlt+${BASE.toFixed(1)})/50.,.5)*.2);b=mix(b,vec3(.30,.40,.56),ln((vAlt+${BASE.toFixed(1)})/250.,.9)*.32);
-        vec3 shade=vec3(.66,.76,.92),sun=vec3(1.0,.99,.965);b*=mix(shade,sun,vLit);b=t.rgb*mix(vec3(.86,.89,.95),vec3(1.),vLit)+b*(1.-t.a);diffuseColor.rgb=b;`);
+        float sunl=smoothstep(-1.,1.,vCast)*(.60+.40*vLit)*smoothstep(0.,.05,vLit);vec3 alb=t.rgb+b*(1.-t.a);float z0=vAlt+${BASE.toFixed(1)};b*=mix(uShade,uSunC,sunl)*(1.-uWet*.16*smoothstep(uLine+60.,uLine-60.,z0));b=t.rgb*mix(uPS,uPL,sunl)+b*(1.-t.a);b+=alb*min(texture2D(uGlow,vUv).rgb,vec3(.95,.70,.42))*uNight*.85;
+        if(uLine>-9e4){float e=abs(z0-uLine)/max(fwidth(z0),1e-4);b=mix(b,vec3(.12,.60,.98),(1.-smoothstep(1.,2.4,e))*.85);}diffuseColor.rgb=b;`);
   };
   world.add(new THREE.Mesh(geo, mat));
   // cut sides of the block
@@ -101,7 +102,7 @@ tex.premultiplyAlpha = true; tex.anisotropy = Math.min(8, renderer.capabilities.
     for (const t of [1, 0, 1, 1, 0, 0]) sc.push(...(t ? [.62, .66, .72] : [.33, .38, .47])); } };
   edge(0, 0, 1, 0, NX - 1); edge(0, NY - 1, 1, 0, NX - 1); edge(0, 0, 0, 1, NY - 1); edge(NX - 1, 0, 0, 1, NY - 1);
   const sk = new THREE.BufferGeometry(); sk.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3)); sk.setAttribute('color', new THREE.Float32BufferAttribute(sc, 3));
-  world.add(new THREE.Mesh(sk, new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.DoubleSide})));
+  { const m = new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.DoubleSide}); AIR.basic.push(m); world.add(new THREE.Mesh(sk, m)); }
 }
 
 /* ---------- pistes, roads and water painted on the snow ---------- */
@@ -206,13 +207,17 @@ const G = {}; for (const k in show) { G[k] = new THREE.Group(); world.add(G[k]);
   G.roads.add(meshOf(s, new THREE.MeshLambertMaterial({color:0x575d68, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:-3, polygonOffsetUnits:-12})));
 }
 
+const inside = (x, y, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
+/* lift stations are drawn as lifts. A small surveyed building right there is the same station, so it is left out; a big one is the real hall, so no second hall is drawn. */
+const housed = new Set(), dropped = new Set();
+for (const o of lifts) if (o.k !== 'Moving carpet') for (const foot of [1, 0]) { const n = o.p.length, x = foot ? o.p[0] : o.p[n - 2], y = foot ? o.p[1] : o.p[n - 1]; for (const b of by('bld')) { if (Math.abs(b.p[0] - x) > 90 || Math.abs(b.p[1] - y) > 90) continue; const q = pairs(b.p); let ar = 0; q.forEach((c, i) => { const d = q[(i + 1) % q.length]; ar += c[0] * d[1] - d[0] * c[1]; }); ar = Math.abs(ar / 2); const mx = q.reduce((c, d) => c + d[0], 0) / q.length, my = q.reduce((c, d) => c + d[1], 0) / q.length, inn = inside(x, y, q), near = Math.hypot(mx - x, my - y); if (/Gondola|Cable|Funic/.test(o.k) && inn && ar > 90) housed.add(o.n + foot); else if (ar < 260 && (inn || near < 11) && b !== home.b) dropped.add(b); } }
 /* ---------- buildings: surveyed footprint and height ---------- */
 {
   const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d');
   k.fillStyle = '#fff'; k.fillRect(0, 0, 64, 64); k.fillStyle = '#7d8a9c'; k.fillRect(18, 18, 28, 26); k.fillStyle = '#e6d9c8'; k.fillRect(0, 54, 64, 7);
   const wt = new THREE.CanvasTexture(c); wt.wrapS = wt.wrapT = THREE.RepeatWrapping; wt.anisotropy = 4;
-  const wall = soup(), roof = soup(), tints = [[.83, .74, .63], [.77, .66, .54], [.87, .81, .73]], wood = [[.60, .42, .28], [.68, .49, .33], [.52, .37, .26]];
-  by('bld').forEach((o, bi) => {
+  const seed = [], wall = soup(), roof = soup(), tints = [[.83, .74, .63], [.77, .66, .54], [.87, .81, .73]], wood = [[.60, .42, .28], [.68, .49, .33], [.52, .37, .26]];
+  by('bld').forEach((o, bi) => { if (dropped.has(o)) return;
     let r = pairs(o.p), area = 0; r.forEach((a, i) => { const b = r[(i + 1) % r.length]; area += a[0] * b[1] - b[0] * a[1]; }); if (area < 0) r = r.reverse(); area = Math.abs(area / 2);
     const gs = r.map(q => alt(...q)), lo = Math.min(...gs) - 2, mid = gs.reduce((a, b) => a + b) / gs.length, h = o.h || (area < 25 ? 2.5 : 4);
     const top = Math.max((o.h ? o.g : mid) + h, mid + 2.2), tint = (h > 11 || area > 500 ? tints : wood)[bi % 3]; let run = 0;
@@ -224,19 +229,22 @@ const G = {}; for (const k in show) { G[k] = new THREE.Group(); world.add(G[k]);
       roof.p.push(...V(A, top), ...V(B, top), ...V(E2, up), ...V(A, top), ...V(E2, up), ...V(E1, up), ...V(C, top), ...V(D, top), ...V(E1, up), ...V(C, top), ...V(E1, up), ...V(E2, up));
       wall.p.push(...V(B, top), ...V(C, top), ...V(E2, up), ...V(D, top), ...V(A, top), ...V(E1, up)); for (let q = 0; q < 6; q++) { wall.u.push(.05, .05); wall.c.push(...tint); }
     } else for (const f of THREE.ShapeUtils.triangulateShape(r.map(q => new THREE.Vector2(...q)), [])) for (const i of f) roof.p.push(...V(r[i], top));
+    while (seed.length < wall.p.length / 3) seed.push(bi * .6180339 % 1);
   });
-  G.buildings.add(meshOf(wall, new THREE.MeshLambertMaterial({map:wt, vertexColors:true, side:THREE.DoubleSide})), meshOf(roof, new THREE.MeshLambertMaterial({color:0xffffff, emissive:0x2a3038, side:THREE.DoubleSide})));
+  const wm = new THREE.MeshLambertMaterial({map:wt, vertexColors:true, side:THREE.DoubleSide}), rm = new THREE.MeshLambertMaterial({color:0xffffff, emissive:0x2a3038, side:THREE.DoubleSide}); AIR.emit.push(rm); inShade(rm);
+  wm.onBeforeCompile = s => { s.uniforms.uNight = AIR.night; s.uniforms.uLit = AIR.lit; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float seed;varying float vSeed;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSeed=seed;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vSeed;uniform float uNight,uLit;').replace('#include <emissivemap_fragment>', `vec2 wi=floor(vUv),wq=fract(vUv);float wh=fract(sin(dot(wi,vec2(12.9898,78.233))+floor(vSeed*997.+.5)*.713)*43758.5453),wo=step(wh,uLit)*step(.281,wq.x)*step(wq.x,.719)*step(.3125,wq.y)*step(wq.y,.719);wo=mix(wo,uLit*.24,smoothstep(.35,1.1,max(fwidth(vUv.x),fwidth(vUv.y))));totalEmissiveRadiance+=wo*uNight*mix(vec3(1.,.58,.22),vec3(1.,.84,.58),fract(wh*7.))*(.8+.6*fract(wh*13.));`); };        // a lit window here and there, fewer as the night goes on
+  inShade(wm); const wallM = meshOf(wall, wm); wallM.geometry.setAttribute('seed', new THREE.Float32BufferAttribute(seed, 1)); G.buildings.add(wallM, meshOf(roof, rm));
 }
 
 /* ---------- my chalet: yellow shell over the chosen building ---------- */
-const inside = (x, y, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
 let shell = null;
 const markHome = () => {
   if (shell) { G.buildings.remove(shell); shell.geometry.dispose(); shell = null; } home.b = by('bld').find(o => inside(home.x, home.y, pairs(o.p))); if (home.guess || !home.b) return;
   const o = home.b, r = pairs(o.p), n = r.length, mx = r.reduce((a, q) => a + q[0], 0) / n, my = r.reduce((a, q) => a + q[1], 0) / n, e = r.map(q => [mx + (q[0] - mx) * 1.05, my + (q[1] - my) * 1.05]), lo = Math.min(...r.map(q => alt(...q))) - 2, top = Math.max(o.g + (o.h || 4), alt(mx, my) + 2.2) + .6, s = soup(), V = (q, z) => [X(q[0]), z - BASE, Z(q[1])];
   e.forEach((a, i) => { const b = e[(i + 1) % n]; s.p.push(...V(a, lo), ...V(b, lo), ...V(b, top), ...V(a, lo), ...V(b, top), ...V(a, top)); });
   for (const f of THREE.ShapeUtils.triangulateShape(e.map(q => new THREE.Vector2(...q)), [])) for (const i of f) s.p.push(...V(e[i], top));
-  shell = meshOf(s, new THREE.MeshLambertMaterial({color:0xffcf1a, side:THREE.DoubleSide})); G.buildings.add(shell);
+  shell = meshOf(s, new THREE.MeshLambertMaterial({color:0xffcf1a, emissive:0x3a2c00, side:THREE.DoubleSide})); G.buildings.add(shell);
 };
 markHome();
 
@@ -253,46 +261,15 @@ markHome();
   (document.fonts ? document.fonts.load('600 100px Jost').catch(() => 0) : Promise.resolve()).then(go);
 }
 
-/* ---------- lifts ---------- */
-const thick = (color, px, min) => { const m = new THREE.MeshBasicMaterial({color}); m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 off;').replace('#include <begin_vertex>', `vec3 transformed=position+off*max(${min.toFixed(2)},${px.toFixed(5)}*length((modelViewMatrix*vec4(position,1.)).xyz));`); }; return m; };
-const tube = (s, off, pts) => { for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1, R = [[-dz / l, 0, dx / l], [0, 1, 0], [dz / l, 0, -dx / l], [0, -1, 0]];
-  for (let k = 0; k < 4; k++) { const p = R[k], q = R[(k + 1) % 4]; s.p.push(...a, ...b, ...a, ...a, ...b, ...b); off.push(...p, ...p, ...q, ...q, ...p, ...q); } } };
-const carriers = [], guides = [], dragParts = [], shutCable = thick(0x6a2bd0, .00125, .12);
-{
-  const cab = [0, 1, 2, 3].map(() => [soup(), []]), py = [], st = [];
-  for (const o of lifts) {
-    const p = pairs(o.p), drag = o.k === 'Drag lift', low = o.k === 'Moving carpet' || o.k === 'Funicular', hgt = low ? 1.2 : drag ? 7 : o.k === '⟦js.drag⟧Gondola' ? 13 : 10, gap = low ? 0 : drag ? 1.2 : ⟦js.drag2⟧2.6;
-    const node = p.map(([x, y], i) => [x, y, alt(x, y) + (i === 0 || i === p.length - 1 ? Math.min(hgt, 6) : hgt)]);
-    const path = []; for (let i = 1; i < node.length; i++) { const a = node[i - 1], b = node[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(2, Math.ceil(l / 20)); for (let k = i > 1 ? 1 : 0; k <= n; k++) { const t = k / n, x = lerp(a[0], b[0], t), y = lerp(a[1], b[1], t); path.push([x, y, Math.max(lerp(a[2], b[2], t) - (low ? 0 : 4 * l * .012 * t * (1 - t)), alt(x, y) + (low ? 1.2 : 3.5))]); } }
-    const A = path[0], B = path[path.length - 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, nx = -(B[1] - A[1]) / L, ny = (B[0] - A[0]) / L, side = q => path.map(v => new THREE.Vector3(X(v[0] + nx * q), v[2] - BASE, Z(v[1] + ny * q)));
-    const up = side(gap), dn = side(-gap); if (o.k !== 'Funicular') guides.push({o, a:up, len:o.len, n:Math.max(1, Math.round(o.len / 330))});
-    for (const c of gap ? [up, dn] : [up]) tube(...cab[(o.st === 1 ? 0 : 1) + (needsDrag(o) ? 2 : 0)], c.map(v => [v.x, v.y, v.z]));
-    if (!low) node.slice(1, -1).forEach(n => { const h = alt(n[0], n[1]); py.push([X(n[0]), h - BASE, Z(n[1]), n[2] - h, Math.atan2(nx, -ny), gap, needsDrag(o)]); });
-    if (!low && !drag) for (const n of [A, B]) st.push([X(n[0]), alt(n[0], n[1]) - BASE, Z(n[1]), Math.atan2(B[0] - A[0], -(B[1] - A[1]))]);
-    if (!low && !drag) carriers.push({o, up, dn, gond:⟦js.gond⟧Math.max(4, Math.round(o.len / (o.k === 'Gondola' ? 110 : 60)))});
-  }
-  const openCable = thick(0x6a2bd0, .00125, .12); for (const [i, [a, b]] of cab.entries()) { const m = i % 2 ? shutCable : openCable; const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(a.p, 3)); q.setAttribute('off', new THREE.Float32BufferAttribute(b, 3)); const cable = new THREE.Mesh(q, m); cable.frustumCulled = false; G.lifts.add(cable); if (i > 1) dragParts.push(cable); }
-  const grey = new THREE.MeshLambertMaterial({color:0x6d7787}), box = new THREE.BoxGeometry(1, 1, 1), T = new THREE.Object3D();
-  for (const drag of [false, true]) { const P = py.filter(v => v[6] === drag), post = new THREE.InstancedMesh(box, grey, P.length), arm = new THREE.InstancedMesh(box, grey, P.length);
-  P.forEach((v, i) => { T.rotation.set(0, v[4], 0); T.position.set(v[0], v[1] + v[3] / 2, v[2]); T.scale.set(1, v[3], 1); T.updateMatrix(); post.setMatrixAt(i, T.matrix); T.position.y = v[1] + v[3]; T.scale.set(v[5] * 2 + 1, .7, .7); T.updateMatrix(); arm.setMatrixAt(i, T.matrix); });
-  for (const m of [post, arm]) { m.frustumCulled = false; G.lifts.add(m); if (drag) dragParts.push(m); } }
-  const hut = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({color:0xe9edf3}), st.length);
-  st.forEach((v, i) => { T.rotation.set(0, -v[3], 0); T.position.set(v[0], v[1] + 4.5, v[2]); T.scale.set(8, 5, 15); T.updateMatrix(); hut.setMatrixAt(i, T.matrix); });
-  for (const m of [hut]) { m.frustumCulled = false; G.lifts.add(m); }
-}
-const nCar = carriers.reduce((a, c) => a + c.n * 2, 0), cars = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({color:0xffffff}), nCar), cT = new THREE.Object3D(), cP = new THREE.Vector3();
-cars.frustumCulled = false; { let i = 0; const y = new THREE.Color(0xffc400), d = new THREE.Color(0xff7a00), e = new THREE.Color(0xa9b5c3); for (const c of carriers) for (let k = 0; k < c.n * 2; k++) cars.setColorAt(i++, k < c.n ? (c.gond ? y : d) : e); } G.lifts.add(cars);
-const along = (a, t, o) => { const u = clamp(t, 0, .99999) * (a.length - 1), i = u | 0; return o.copy(a[i]).lerp(a[i + 1], u - i); };
-const moveCars = t => { let i = 0; for (const c of carriers) { const l = c.gond ? 110 : 60, sp = ⟦js.gond2⟧; for (const [a, dir] of [[c.up, 1], [c.dn, -1]]) for (let k = 0; k < c.n; k++) { let f = (k / c.n + t * sp) % 1; if (dir < 0) f = 1 - f; along(a, f, cP); const z = shut(c.o) || away(c.o) ? 1e-4 : clamp(cam.position.distanceTo(cP) / 550, 1, 5); cT.position.copy(cP); cT.position.y -= 2.4 * z; cT.scale.set(...(c.⟦js.scale⟧gond ? [2.2, 2.4, 2.2] : [2.4, 1.6, 1]).map(v => v * z)); cT.updateMatrix(); cars.setMatrixAt(i++, cT.matrix); } } cars.instanceMatrix.needsUpdate = true; };
-
+/*<lifts.js>*/
 /* direction of travel: arrows that run uphill, and a disc where you board */
 const nArr = guides.reduce((a, c) => a + c.n, 0), arrG = new THREE.BufferGeometry();
 { const o = [[-.62, .62, 0], [.95, 0, 0], [-.62, -.62, 0], [-.42, .34, .03], [.52, 0, .03], [-.42, -.34, .03]]; arrG.setAttribute('position', new THREE.Float32BufferAttribute([0, 2, 1, 3, 5, 4].flatMap(i => o[i]), 3)); arrG.setAttribute('color', new THREE.Float32BufferAttribute([0, 0, 0, 1, 1, 1].flatMap(w => w ? [1, 1, 1] : [.36, .1, .78]), 3)); }
 const arrows = new THREE.InstancedMesh(arrG, new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.DoubleSide}), nArr); arrows.frustumCulled = false; G.lifts.add(arrows);
 const aA = new THREE.Vector3(), aB = new THREE.Vector3(), aX = new THREE.Vector3(), aY = new THREE.Vector3(), aZ = new THREE.Vector3(), aM = new THREE.Matrix4(), aS = new THREE.Vector3(); let run = 0;
-const moveArrows = dt => { run += dt * clamp(cam.position.distanceTo(ctl.target) * .012, 6, 60); let i = 0; for (const c of guides) for (let k = 0; k < c.n; k++) { const f = ((k + .5) / c.n + run / c.len) % 1; along(c.a, f - .012, aA); along(c.a, f + .012, aB); along(c.a, f, cP); const d = cam.position.distanceTo(cP), z = shut(c.o) || away(c.o) ? 1e-4 : clamp(d * .0095, 3, 70) * clamp(Math.min(f, 1 - f) * 14, .05, 1); aX.subVectors(aB, aA).normalize(); aZ.subVectors(cam.position, cP).normalize(); aZ.addScaledVector(aX, -aZ.dot(aX)).normalize(); aY.crossVectors(aZ, aX); cP.addScaledVector(aZ, z * .4); aM.makeBasis(aX, aY, aZ).scale(aS.set(z, z, z)).setPosition(cP); arrows.setMatrixAt(i++, aM); } arrows.instanceMatrix.needsUpdate = true; };
+const moveArrows = dt => { run += dt * clamp(cam.position.distanceTo(ctl.target) * .012, 6, 60); let i = 0; for (const c of guides) for (let k = 0; k < c.n; k++) { const f = ((k + .5) / c.n + run / c.len) % 1; along(c.a, f - .012, aA); along(c.a, f + .012, aB); along(c.a, f, cP); const d = cam.position.distanceTo(cP), z = shut(c.o) || away(c.o) || d < 170 ? 1e-4 : clamp(d * .0095, 2, 70) * clamp(Math.min(f, 1 - f) * 14, .05, 1) * clamp((d - 170) / 260, .05, 1); aX.subVectors(aB, aA).normalize(); aZ.subVectors(cam.position, cP).normalize(); aZ.addScaledVector(aX, -aZ.dot(aX)).normalize(); aY.crossVectors(aZ, aX); cP.addScaledVector(aZ, z * .4); aM.makeBasis(aX, aY, aZ).scale(aS.set(z, z, z)).setPosition(cP); arrows.setMatrixAt(i++, aM); } arrows.instanceMatrix.needsUpdate = true; };
 const discs = []; { const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'); k.fillStyle = '#fff'; k.beginPath(); k.arc(32, 32, 31, 0, 7); k.fill(); k.fillStyle = LIFT; k.beginPath(); k.arc(32, 32, 26, 0, 7); k.fill(); k.fillStyle = '#fff'; k.beginPath(); for (const [x, y] of [[32, 13], [48, 32], [38, 32], [38, 49], [26, 49], [26, 32], [16, 32]]) k.lineTo(x, y); k.fill();
-  const m = new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), sizeAttenuation:false, alphaTest:.3}); for (const l of lifts) { if (l.k === 'Funicular') continue; const q = new THREE.Sprite(m); q.center.set(.5, 0); q.position.set(X(l.p[0]), alt(l.p[0], l.p[1]) - BASE + 9, Z(l.p[1])); q.userData = l; G.lifts.add(q); discs.push(q); } }
+  const m = new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), sizeAttenuation:false, alphaTest:.3}); for (const l of lifts) { if (l.k === 'Funicular') continue; const q = new THREE.Sprite(m); q.center.set(.5, 0); q.position.set(X(l.p[0]), alt(l.p[0], l.p[1]) - BASE + (l.k === 'Moving carpet' ? 5 : l.k === 'Drag lift' ? 8 : l.k === 'Cable car' ? 20 : 13), Z(l.p[1])); q.userData = l; G.lifts.add(q); discs.push(q); } }
 
 /* ---------- trees, only inside mapped forest and off pistes, roads, lifts and buildings ---------- */
 {
@@ -304,11 +281,12 @@ const discs = []; { const c = document.createElement('canvas'); c.width = c.heig
   const cells = F.reduce((a, b) => a + b, 0), per = (small ? 20000 : 62000) / cells, spots = [];
   for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { if (!F[j * NX + i]) continue; let n = per; while (n > 0) { if (rnd() < n) { const x = (i + rnd()) / NX * WX, y = WY - (j + rnd()) / NY * WY; if (m[((((WY - y) * sy) | 0) * w + ((x * sx) | 0)) * 4 + 3] < 60) spots.push([x, y]); } n--; } }
   const geo = new THREE.ConeGeometry(1, 1, 5, 1, true).toNonIndexed(), y = geo.attributes.position, vc = []; geo.computeVertexNormals(); for (let i = 0; i < y.count; i++) vc.push(...(y.getY(i) > 0 ? [1.9, 1.75, 1.8] : [.85, .85, .85])); geo.setAttribute('color', new THREE.Float32BufferAttribute(vc, 3));
-  const t = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({vertexColors:true}), spots.length), T = new THREE.Object3D(), C = new THREE.Color();
+  const t = new THREE.InstancedMesh(geo, inShade(new THREE.MeshLambertMaterial({vertexColors:true})), spots.length), T = new THREE.Object3D(), C = new THREE.Color();
   spots.forEach(([x, yy], i) => { const z = 7 + rnd() * 7, r = z * (.24 + rnd() * .08), a = alt(x, yy); T.position.set(X(x), a - BASE + z / 2 - .8, Z(yy)); T.scale.set(r, z, r); T.rotation.y = rnd() * 6; T.updateMatrix(); t.setMatrixAt(i, T.matrix); rnd() < clamp((a - 1650) / 1500, .1, .45) ? C.setRGB(.46, .36, .27) : C.setRGB(.17, .33 + rnd() * .07, .27); t.setColorAt(i, C); });
   t.frustumCulled = false; G.trees.add(t);
 }
 
+/*<weather.js>*/
 /* ---------- labels ---------- */
 const box = $('labels'), L = [];
 const label = (cls, html, x, y, up, pr, o, c) => { const e = document.createElement('div'); e.className = 'lb ' + cls; e.innerHTML = html; if (c) e.style.setProperty('--c', c); box.append(e); L.push({e, x, y, up, z:alt(x, y), pr, o, cls:cls.split(' ')[0], w:e.offsetWidth, h:e.offsetHeight}); };
@@ -382,7 +360,7 @@ $('views').innerHTML = [...Object.keys(VIEWS).slice(0, 2), 'Weather', ...Object.
 $('views').onclick = e => { if (e.target.dataset.v) { closeSheet(); closePano(); } if (e.target.dataset.v === 'Parking' && !show.parking) $('layers').querySelector('[data-k=parking]').click(); if (e.target.dataset.v === 'Parking' && plan) { setPlan(null); if (tab === 'Plan') rows(); } if (e.target.dataset.v === 'Weather') { if (plan) { stopSki(); setPlan(null); } tab = 'Weather'; tabs(); rows(); $('tabs').scrollIntoView({block:'start', behavior:calm ? 'auto' : 'smooth'}); return; } if (e.target.dataset.v === 'Ski plan') { tab = 'Plan'; tabs(); openPlan(...planAt); $('tabs').scrollIntoView({block:'start', behavior:calm ? 'auto' : 'smooth'}); return; } if (e.target.dataset.v === '⟦js.dataset⟧') return pick(home, true); const v = VIEWS[e.target.dataset.v]; if (v) goto(...v); };
 $('north').onclick = () => { const d = cam.position.distanceTo(ctl.target), t = ctl.target; goto(t.x + WX / 2, WY / 2 - t.z, 180, 90 - ctl.getPolarAngle() * 57.3, d); };
 $('top').onclick = () => { const t = ctl.target; goto(t.x + WX / 2, WY / 2 - t.z, 180, 89, clamp(cam.position.distanceTo(t), 700, ⟦js.distanceTo⟧)); };
-$('ex').onclick = () => { const o = EX; EX = EX === 1 ? 1.5 : EX === 1.5 ? 2 : 1; world.scale.y = EX; $('ex').textContent = EX + '×'; $('ex').title = EX === 1 ? 'True scale. Tap to stretch heights' : 'Heights stretched ' + EX + ' times'; ctl.target.y *= EX / o; cam.position.y *= EX / o; };
+$('ex').onclick = () => { const o = EX; EX = EX === 1 ? 1.5 : EX === 1.5 ? 2 : 1; thinAt.set(1e9, 0, 0); world.scale.y = EX; $('ex').textContent = EX + '×'; $('ex').title = EX === 1 ? 'True scale. Tap to stretch heights' : 'Heights stretched ' + EX + ' times'; ctl.target.y *= EX / o; cam.position.y *= EX / o; };
 const focus = o => { let b = [1e9, 1e9, -1e9, -1e9]; if (o.t === 'home') return goto(o.x, o.y, 245, 38, 380); if (o.t === 'parking' || o.t === 'charger') return goto(o.x, o.y, 215, 45, 620); if (o.t === 'peak') return goto(o.x, o.y, 90 - Math.atan2(⟦js.atan2⟧);
   for (const p of o.segs || [o.p]) for (let i = 0; i < p.length; i += 2) b = [Math.min(b[0], p[i]), Math.min(b[1], p[i + 1]), Math.max(b[2], p[i]), Math.max(b[3], p[i + 1])];
   const m = o.main || o.p, n = m.length, f = o.t === 'piste' ? 1 : -1, az = 90 - Math.atan2((m[n - 1] - m[1]) * f, (m[n - 2] - m[0]) * f) * 57.3;   // look uphill from below
@@ -476,10 +454,10 @@ const homeWire = () => { card.classList.toggle('busy', !home.set || find.open ||
 if (home.set) nameHome();
 const card = $('card'), dl = a => '<dl>' + a.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('') + '</dl>';
 const pickNone = () => { if (sel) pick(null); };
-const pick = (o, move) => { stopSki(); if (typeof closePano === 'function' && pano.v) closePano(); moving = false; setSpot(null); sel = o; for (let i = L.length - 1; i >= 0; i--) if (L[i].cls === 'steep') { L[i].e.remove(); L.splice(i, 1); } if (o && o.t === 'piste') { label('steep', `Steepest: ${o.max}%`, o.sx, o.sy, 2, 997, null, heat(o.max)); L[L.length - 1].free = true; } paint(); L.forEach(l => l.e.classList.toggle('sel', !!o && l.o === o)); document.querySelectorAll('.row').forEach(r => r.classList.toggle('on', !!o && all[r.dataset.i] === o)); card.hidden = !o; if (!o) return;
+const pick = (o, move) => { stopSki(); card.classList.remove('slim'); if (typeof closePano === 'function' && pano.v) closePano(); moving = false; setSpot(null); sel = o; for (let i = L.length - 1; i >= 0; i--) if (L[i].cls === 'steep') { L[i].e.remove(); L.splice(i, 1); } if (o && o.t === 'piste') { label('steep', `Steepest: ${o.max}%`, o.sx, o.sy, 2, 997, null, heat(o.max)); L[L.length - 1].free = true; } paint(); L.forEach(l => l.e.classList.toggle('sel', !!o && l.o === o)); document.querySelectorAll('.row').forEach(r => r.classList.toggle('on', !!o && all[r.dataset.i] === o)); card.hidden = !o; if (!o) return;
   const head = (n, s, b = '') => `<header><div><h2>${esc(n)}</h2><p>${s}</p></div><div class="act">${b}<button id="x">Close</button></div></header>`;
   if (o.t === 'piste') { const p = dense(pairs(o.main), 10).map(q => alt(...q)), a = Math.min(...p) - 12, b = Math.max(...p) + 12, pt = p.map((z, i) => `${(i / (p.length - 1) * 500).toFixed(1)},${(70 - (z - a) / (b - a) * 66).toFixed(1)}`).join(' '), pts = pt.split(' '), hot = p.map((z, i) => i < p.length - 1 && (p[Math.max(0, i - 3)] - p[Math.min(p.length - 1, i + 3)]) / ((Math.min(p.length - 1, i + 3) - Math.max(0, i - 3)) * 10) >= .4 ? `<path d="M${pts[i].replace(',', ' ')}L${pts[i + 1].replace(',', ' ')}" stroke="#ff7a00" stroke-width="7" vector-effect="non-scaling-stroke"/>` : '').join('');
-    card.style.setProperty('--c', COL[o.c]); card.innerHTML = head(o.n, `${NAMES[o.c]} piste⟦js.piste2⟧, ${fm(o.top)} to ${fm(o.bot)}`, '<button class="go" id="go" data-l="Ski down">Ski down</button>') + dl([['Vertical', fm(o.top - o.bot)], ['Length', km(o.len)], ['Average slope', o.avg + '%'], ['Room to turn', roomText(o)], ['Steepest 60 m', `${o.max}% (${deg(o.max)})`], o.o40 > 0 && ['Above 40%', `${o.o40} m`], o.extra > 60 && ['Variants', '+ ' + km(o.extra)], ['Status', stText(o) + (o.st === 1 && o.gr === 0 ? ', not groomed' : '')], ['Getting there', o.dr ? 'Needs a drag lift' : 'No drag lift needed']]) + `<svg viewBox="0 0 500 72" preserveAspectRatio="none" role="img" aria-label="Height profile"><polygon points="0,72 ${pt} 500,72" fill="${COL[o.c]}" opacity=".18"/><polyline points="${pt}" fill="none" stroke="${COL[o.c]}" stroke-width="3" vector-effect="non-scaling-stroke"/>${hot}<path id="mark" d="M0 0V72" stroke="#14233a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>` + (hot ? '<p class="hot">Orange: steeper than 40%</p>' : '') + (o.note ? `<p class="hot">${esc(o.note)}</p>` : '') + '<div class="two"><button id="did"></button><button id="favb"></button></div>'; didBtn(o); favBtn(o);
+    card.style.setProperty('--c', COL[o.c]); card.innerHTML = head(o.n, `${NAMES[o.c]} piste⟦js.piste2⟧, ${fm(o.top)} to ${fm(o.bot)}`, '<button class="go" id="go" data-l="Ski down">Ski down</button>') + dl([['Vertical', fm(o.top - o.bot)], ['Length', km(o.len)], ['Average slope', o.avg + '%'], ['Room to turn', roomText(o)], ['Steepest 60 m', `${o.max}% (${deg(o.max)})`], o.o40 > 0 && ['Above 40%', `${o.o40} m`], o.extra > 60 && ['Variants', '+ ' + km(o.extra)], ['Status', stText(o) + (o.st === 1 && o.gr === 0 ? ', not groomed' : '')], ['Getting there', o.dr ? 'Needs a drag lift' : 'No drag lift needed']]) + `<svg viewBox="0 0 500 72" preserveAspectRatio="none" role="img" aria-label="Height profile"><polygon points="0,72 ${pt} 500,72" fill="${COL[o.c]}" opacity=".18"/><polyline points="${pt}" fill="none" stroke="${COL[o.c]}" stroke-width="3" vector-effect="non-scaling-stroke"/>${hot}<path id="mark" d="M0 0V72" stroke="#14233a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>` + (hot ? '<p class="hot">Orange: steeper than 40%</p>' : '') + (o.note ? `<p class="hot">${esc(o.note)}</p>` : '') + `<div id="sunc">${sunCard(o)}</div>` + '<div class="two"><button id="did"></button><button id="favb"></button></div>'; didBtn(o); favBtn(o);
     $('go').onclick = () => ski ? stopSki() : startSki(o);
   } else if (o.t === 'route') { card.style.setProperty('--c', '#0b7a43'); card.innerHTML = head('Drive to ⟦js.Drive⟧ valley', '<button class="go" id="go" data-l="Drive down">Drive down</button>') + dl([['Distance', o.km + ' km'], ['Driving time', `about ${⟦js.about⟧], ['Shown here', 'first ' + km(o.len)]]); $('go').onclick = () => ski ? stopSki() : startSki(o);
   } else if (o.t === 'home') { card.style.setProperty('--c', '#ffc400'); const near = (a, f) => a.map(q => [q.n, f(q)]).sort((x, y) => x[1] - y[1])[0], P = near(pistes, q => Math.min(...q.segs.map(s => Math.min(...dense(pairs(s), 10).map(c => Math.hypot(c[0] - o.x, c[1] - o.y)))))), F2 = near(lifts.filter(q => !away(q)⟦js.away⟧), q => Math.hypot(q.p[0] - o.x, q.p[1] - o.y)), t = d => `${esc(d[0])}, ${fm(Math.round(d[1] / 10) * 10)}`;
@@ -545,24 +523,26 @@ const WEATHER = ⟦weather⟧;
 const when = iso => new Date(iso).toLocaleDateString('en-GB', {timeZone:'Europe/Paris', weekday:'long', day:'numeric', month:'long'});
 const weatherHTML = () => { const a = (u, t) => `<a class="go2" target="_blank" rel="noopener" href="${u}">${t}</a>`, late = Date.now() > Date.parse(snow.until) + 36e5 * 6, R = snow.risk && Date.now() < Date.parse(snow.riskUntil) ? snow.risk : null;
   const riskText = `${R ? R.map(v => `<b>${v.v} of 5</b>${v.from ? ` above ${fm(v.from)}` : v.to ? ` below ${fm(v.to)}` : ''}`).join(', ') + `, until ${new Date(snow.riskUntil).toLocaleTimeString('en-GB', {timeZone:'Europe/Paris', hour:'2-digit', minute:'2-digit'})} on ${when(snow.riskUntil)}.` : 'Today’s figure is not loaded. Read the official bulletin.'}`;
-  if (WEATHER.at) return `<h2>Forecast</h2>${WEATHER.links.map(l => a(l[1], esc(l[0]))).join('')}
+  const live = wxFresh() ? `<h2>${off ? 'On the mountain at ' + hhmm(wq.at) : 'Now on the mountain'}</h2>${wxTable()}` : '';
+  if (WEATHER.at) return live + `<h2>Forecast</h2>${WEATHER.links.map(l => a(l[1], esc(l[0]))).join('')}
     <h2>Snow depth, ${esc(WEATHER.massif)}</h2><table class="snow"><tr><th>Where</th><th>Depth</th></tr><tr><td>Mountain, ${fm(ZS[2])}</td><td>${snow.n[2]} cm</td></tr><tr><td>Valley, ${fm(ZS[0])}</td><td>${snow.n[0]} cm</td></tr></table>
     <p class="note">${late ? '<b>Older figures.</b> ' : ''}From the resort, ${when(snow.until)}. It gives one depth for the mountain and one for the valley, with no difference between north and south slopes, so the snow drawn on this map is rougher than for the French resorts. Off the pistes there can be much less.</p>
     <h2>Avalanche risk off-piste</h2><p>${riskText}</p>${a(WEATHER.avalanche, 'Official avalanche bulletin')}<p class="note">Risk: Avalanche Warning Service Salzburg, by way of avalanche.report. Area: Pongau Grass Mountains.</p>`;
-  return `<h2>Météo-France forecast</h2>${WEATHER.links.map(l => a(l[1], esc(l[0]))).join('')}
+  return live + `<h2>Météo-France forecast</h2>${WEATHER.links.map(l => a(l[1], esc(l[0]))).join('')}
     <h2>Snow off-piste, ${esc(WEATHER.massif)}</h2><table class="snow"><tr><th>Altitude</th><th>North slopes</th><th>South slopes</th></tr>${[2, 1, 0].map(i => `<tr><td>${fm(1500 + i * 500)}</td><td>${snow.n[i]} cm</td><td>${snow.s[i]} cm</td></tr>`).join('')}</table>
     ${snow.limits ? `<p class="note" lang="fr">« ${esc(snow.limits)} »</p>` : ''}<p class="note">${late ? '<b>Older bulletin.</b> ' : ''}Météo-France, bulletin for ${when(snow.until)}. The map draws the snow from these figures: white where the ground is covered, brown where it is bare. Pistes are groomed and often have more.</p>
     <h2>Avalanche risk off-piste</h2><p>${riskText}</p>${a(WEATHER.avalanche, 'Official avalanche bulletin')}<p class="note">Snow depths: Météo-France, by way of Alti-Mag. Risk and snow limits: Météo-France, by way of avalanche.report.</p>`; };
 let nextOpen = false; $('list').addEventListener('toggle', e => { if (e.target.className === 'next') nextOpen = e.target.open; }, true);
 const rows = () => { $('q').hidden = tab === 'Plan' || tab === 'PDF map' || tab === 'Weather'; if (tab === 'Weather') { $('list').innerHTML = weatherHTML(); return; } if (tab === 'PDF map') { $('list').innerHTML = mapHTML(); return; } if (tab === 'Plan') { $('list').innerHTML = planHTML(); return; } const q = $('q').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), ok = o => o.n && o.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q);
   const row = (o, c, t) => (o.t === 'piste' ? `<div class="rw"><button class="tick" data-d="${all.indexOf(o)}" aria-pressed="${isDone(o)}" aria-label="${esc(o.n)}: skied"></button>` : '') + `<button class="row${o === sel ? ' on' : ''}" data-i="${all.indexOf(o)}"><i style="--c:${c}"></i><span>${esc(o.n)}${o.t !== 'peak' && o.st !== 1 ⟦js.peak⟧? ` <em>${o.st === 0 ? 'closed' : 'not listed'}</em>` : ''}</span><small>${t}</small></button>` + (o.t === 'piste' ? `<button class="star" data-f="${all.indexOf(o)}" aria-pressed="${isFav(o)}" aria-label="${esc(o.n)}: favourite"></button></div>` : ''); let h = '';
-  if (tab === 'Pistes') { h += doneHTML() + `<div class="sort"><button data-s="steep" aria-pressed="${order === 'steep'}">By steepness</button><button data-s="colour" aria-pressed="${order === 'colour'}">By colour</button><button data-s="width" aria-pressed="${order === 'width'}">By width</button></div>`;
+  if (tab === 'Pistes') { h += doneHTML() + `<div class="sort"><button data-s="steep" aria-pressed="${order === 'steep'}">By steepness</button><button data-s="colour" aria-pressed="${order === 'colour'}">By colour</button><button data-s="width" aria-pressed="${order === 'width'}">By width</button><button data-s="sun" aria-pressed="${order === 'sun'}">By sun</button></div>`;
     const line = o => row(o, COL[o.c], `<b style="color:${heat(o.max)}">${o.max}%</b><u><i style="width:${Math.min(100, o.max / .7)}%;background:${heat(o.max)}"></i></u>`), put = (t, s) => { if (s.length) h += `<h2>${t}</h2>` + s.map(line).join(''); }, S = pistes.filter(o => ok(o) && !away(o) && !gone(o)).sort((a, b) => b.max - a.max);
-    h += `<p class="note">${order === 'width' ? 'Typical room between trees, roads and steep edges. The groomed strip can be narrower.' : 'The figure is the steepest 60 m of each piste.'}</p>`;
+    h += `<p class="note">${order === 'sun' ? `Share of each piste in the sun ${off ? 'at ' + hhmm(AIR.ms) : 'now, ' + hhmm(AIR.ms)}. Shade from mountains, not from trees or clouds. Move the slider under the map for another time.` : order === 'width' ? 'Typical room between trees, roads and steep edges. The groomed strip can be narrower.' : 'The figure is the steepest 60 m of each piste.'}</p>`;
     if (order === 'width') { const wl = o => row(o, COL[o.c], `<b class="m">${o.w >= 100 ? '100 m+' : o.w < 30 ? '< 30 m' : o.w + ' m'}</b><u><i style="width:${Math.min(100, o.w)}%;background:#00a3af"></i></u>`), W = [...S].sort((a, b) => b.w - a.w || b.wp - a.wp), pw = (t, s) => { if (s.length) h += `<h2>${t}</h2>` + s.map(wl).join(''); }; pw('Extra wide', W.filter(o => o.wd)); pw('Medium, or wide in parts', W.filter(o => !o.wd && o.w >= 50)); pw('Narrow', W.filter(o => !o.wd && o.w < 50)); if (!S.length) h = none(); }
+    else if (order === 'sun') { const D = seenAt(sunAt(AIR.ms)), Q = [...S].map(o => [o, sunShare(o, D)]).sort((a, b) => b[1] - a[1]), sl = ([o, v]) => row(o, COL[o.c], `<b class="m">${Math.round(v * 100)}%</b><u><i style="width:${v * 100}%;background:#f2a900"></i></u>`), ps = (t, s) => { if (s.length) h += `<h2>${t}</h2>` + s.map(sl).join(''); }; if (D.y <= 0) h += '<p class="note">The sun is below the horizon at this time.</p>'; else { ps('In the sun', Q.filter(q => q[1] >= .75)); ps('Part sun, part shade', Q.filter(q => q[1] >= .25 && q[1] < .75)); ps('In the shade', Q.filter(q => q[1] < .25)); } if (!S.length) h = none(); }
     else if (order === 'steep') { put('40% and over: can feel like a wall', S.filter(o => o.max >= 40)); put('30 to 39%: starts to feel steep', S.filter(o => o.max >= 30 && o.max < 40)); put('Under 30%: comfortable', S.filter(o => o.max < 30)); if (!S.length) h = none(); }
     else { for (const c in COL) put(NAMES[c], S.filter(o => o.c === c)); if (!S.length) h = none(); } }
-  if (tab === 'Lifts') h += '<p class="note">Purple discs mark where you board and purple arrows run uphill. Orange chairs and yellow cabins are going up, grey ones are coming down. Tap a chairlift or gondola to see which summits you can spot from its top.</p>';
+  if (tab === 'Lifts') h += '<p class="note">Purple discs mark where you board and purple arrows run uphill. Pylons are placed where OpenStreetMap has them, chairs have the right number of seats where it is known, and colours are illustrative. Tap a chairlift or gondola to see which summits you can spot from its top.</p>';
   if (tab === 'Lifts') { const s = NEXT.filter(q => ok(q.o || {n:q.name})); if (s.length) h += `<details class="next"${nextOpen ? ' open' : ''}><summary>Planned lifts <b>${s.length}</b></summary>` + s.map(q => `<div>${q.o ? `<button data-i="${all.indexOf(q.o)}">${esc(q.o.n)}</button>` : `<strong>${esc(q.name)}</strong>`}<em>${esc(q.when)}</em><p>${nextHTML(q)}</p></div>`).join('') + '<p class="note">Checked on ⟦checked⟧ December 2026. Plans change, so treat years as a guide.</p></details>'; }
   if (tab === 'Lifts') for (const k of ['Gondola', '⟦js.Gondola3⟧', 'Moving carpet']) { const s = lifts.filter(o => o.k === k && ok(o) && !away(o)).sort((a, b) => b.top - a.top); if (s.length) h += `<h2>${k}: bottom to top</h2>` + s.map(o => row(o, '#6a2bd0', `${o.bot.toLocaleString('en-GB')} to ${fm(o.top)}`)).join(''); }
   if (tab === 'Summits') for (const [t, f] of [['Around the pistes', 1], ['Beyond the ski area', 0]]) { const s = peaks.filter(o => o.s === f && ok(o)).sort((a, b) => b.e - a.e); if (s.length) h += `<h2>${t}</h2>` + s.map(o => row(o, '#14233a', fm(o.e))).join(''); }
@@ -677,7 +657,7 @@ const refresh = async hand => {
   else { if (hand) say = navigator.onLine === false ? 'No connection' : 'Live bulletin not reachable'; else asked = 0; }
   asking = false; b.disabled = false; b.textContent = say; if (say !== 'Refresh') setTimeout(() => { if (!asking) b.textContent = 'Refresh'; }, 3000); };
 $('fresh').hidden = !LIVE; $('fresh').onclick = () => refresh(true);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); }); addEventListener('online', () => refresh());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refresh(); setAir(); refreshWx(); } }); addEventListener('online', () => { refresh(); refreshWx(); });
 
 /* ---------- extra wide slopes ---------- */
 const roomText = o => o.w >= 100 ? '100 m or more' : o.w < 30 ? 'under 30 m' : 'about ' + o.w + ' m';
@@ -757,13 +737,13 @@ const frame = now => {
   else { ctl.target.x = clamp(ctl.target.x, -WX / 2, WX / 2); ctl.target.z = clamp(ctl.target.z, -WY / 2, WY / 2); const y = lerp(ctl.target.y, groundY(ctl.target.x, ctl.target.z), .15), d = y - ctl.target.y; ctl.target.y = y; cam.position.y += d; }
   if (ski) cam.lookAt(ctl.target); else ctl.update();
   if (fly || ski || fingers.size < 2) lastD = cam.position.distanceTo(ctl.target);
-  const c = cam.position, inside = Math.abs(c.x) < WX / 2 && Math.abs(c.z) < WY / 2; if (inside) c.y = Math.max(c.y, groundY(c.x, c.z) + 14);
-  cam.near = clamp(c.distanceTo(ctl.target) * .02, 2, ⟦js.target⟧); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  const c = cam.position, inside = Math.abs(c.x) < WX / 2 && Math.abs(c.z) < WY / 2; if (inside) c.y = Math.max(c.y, groundY(c.x, c.z) + clamp(c.distanceTo(ctl.target) * .12, 2.2, 14));
+  cam.near = clamp(c.distanceTo(ctl.target) * .02, .6, ⟦js.target⟧); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   if (show.lifts) { moveCars(calm ? 0 : now / 1000); moveArrows(calm ? 0 : dt); for (const d of discs) d.visible = !shut(d.userData) && !away(d.userData), d.scale.set(.021, .021 / EX, 1); }
-  readout(); if ($('sheet').hidden) renderer.render(scene, cam);
+  stepAir(now, dt); readout(); if ($('sheet').hidden) renderer.render(scene, cam);
   const s = [c.x, c.y, c.z, ctl.target.x, ctl.target.z].map(v => v.toFixed(1)).join() + JSON.stringify(show) + JSON.stringify(on) + (sel ? sel.n : '') + stage.clientWidth + card.hidden + EX; if (s !== sig) { sig = s; place(); $('north').firstChild.style.transform = `rotate(${(ctl.getAzimuthalAngle() * 57.3).toFixed(0)}deg)`; }
   if (!window.__hold) requestAnimationFrame(frame);
 };
-load.remove(); refresh(); refreshSnow(); window.__map = {readLive, LIVE, snowDepth, snowCover, facingAt, refreshSnow, get snow() { return snow; }, useStatus, refresh, bul, me, ctl, hit, alt, openPlan, playLoop, home, route, goto, VIEWS, pick, pistes, lifts, startSki, frame, cam, renderer, stepSki, get ski() { return ski; }}; requestAnimationFrame(frame);
+setAir(); load.remove(); refresh(); refreshWx(); refreshSnow(); window.__map = {G, scene, WX, WY, AIR, setAir, stepAir, get wx() { return wx; }, setWx:j => { wx = j && digest(j); setAir(); skyPanel(); }, SK, setOff, castFor, sunny, sunAt, seenAt, altDeg, relief, sweep, WIDE, sunCurve, get off() { return off; }, carriers, readLive, LIVE, snowDepth, snowCover, facingAt, refreshSnow, get snow() { return snow; }, useStatus, refresh, bul, me, ctl, hit, alt, openPlan, playLoop, home, route, goto, VIEWS, pick, pistes, lifts, startSki, frame, cam, renderer, stepSki, get ski() { return ski; }}; requestAnimationFrame(frame);
 })();
 
