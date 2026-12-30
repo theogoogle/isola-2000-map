@@ -68,7 +68,6 @@ for n,S in G.items():
     ch=best;q=[alt(*c) for c in dens(ch)];ml=L3(ch);hd=sum(math.dist(a,b) for a,b in zip(ch,ch[1:]))
     o={'t':'piste','n':n,'c':c,'b':[({'green':'verte:','blue':'bleue:','red':'rouge:','black':'noire:'}[c] if R=='auron' else '')+of[1]] if of and of[1] else [],'top':round(q[0]),'bot':round(q[-1]),'len':int(round(ml,-1)),'extra':int(round(tl-ml,-1)),'avg':round((q[0]-q[-1])/max(1,hd)*100),'main':flat(ch),'segs':[flat(p) for p in seg]}
     if C.get('area'):o['d']=C['area'](n,of)
-    if R=='auron' and n=='La Croix, red':o['b'].append('noire:La Croix')   # the bulletin has one La Croix for both
     if not o['b']:unm.append(n)
     rec.append(o)
 rec.sort(key=lambda o:(order[o['c']],-(o['top']-o['bot'])))

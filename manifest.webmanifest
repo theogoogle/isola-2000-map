@@ -1,8 +1,8 @@
 {
   "id": "/isola-2000-map/",
-  "name": "Ski maps in 3D",
-  "short_name": "Ski maps",
-  "description": "3D ski maps of Isola 2000, Auron, La Colmiane, Valberg, Tignes – Val d’Isère and Flachau, with live GPS",
+  "name": "MySuperSkis",
+  "short_name": "MySuperSkis",
+  "description": "MySuperSkis: 3D ski maps of Isola 2000, Auron, La Colmiane, Valberg, Tignes – Val d’Isère and Flachau, with live GPS",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

@@ -115,5 +115,8 @@
  "html.snowsrc": "Météo-France’s average off-piste depths for the whole massif, applied by altitude and by the way each slope faces.",
  "html.sources": "Terrain, building heights and forest: <a href=\"https://geoservices.ign.fr/\">IGN</a> RGE ALTI and BD TOPO. Pistes, lifts, roads and summits: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, 24 December 2026.",
  "checked": "29",
- "zs": "[1500, 2000, 2500]"
+ "zs": "[1500, 2000, 2500]",
+ "towns": "[\"06420 Isola\"]",
+ "llmin": "44.16, 7.105",
+ "llmax": "44.21200, 7.19500"
 }

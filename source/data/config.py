@@ -85,3 +85,5 @@ CONF['valberg'].update(base=(44.0915,6.9330),walk=650,rest='in the village',redm
 CONF['flachau'].update(base=(47.3535,13.3860),walk=300,rest='in Flachau',redmax=3200,redpen=900,lmax=6,reach=120,mintot=1800,mmax=36,lred=1,lmx=34,tmax=130,noplan=('Lackner','Dinojet','Bingojet','Speedyjet','Piggyjet','Hofleitenjet'),targets=((50,),(45,60),(50,60,75,70)),start=('Achterjet','Starjet 1','Spacejet 1'),both=('G-Link','Panorama Link','Achterjet'),valley=('Flying Mozart 1','Rote 8er 1','Grafenberg 1','Alpendorf gondola','Gernkogelbahn','Buchaubahn','Sunshine Shuttle','Champion Shuttle','Lumberjack Shuttle'))
 CONF['colmiane']['drive']=CONF['auron']['drive']=CONF['valberg']['drive']=('Nice',)
 CONF['flachau']['drive']=('Salzburg',)
+# Auron's bulletin names its lifts in capitals; the reader ignores accents and spaces
+CONF['auron']['lifts']={k:(v[0],{'Les Prés':'Pres','Chalvet Sud':'Chalvet','Gaudissart rope tow':'Gaudissart'}.get(v[0],v[0]) if 'carpet' not in v[0] else '',*v[2:]) for k,v in CONF['auron']['lifts'].items()}

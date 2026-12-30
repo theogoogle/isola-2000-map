@@ -115,5 +115,8 @@
  "html.snowsrc": "the resort’s own depths for the valley and the mountain, spread by altitude. They are measured on the pistes, so off-piste there is often less.",
  "html.sources": "Elevation: Terrain Tiles (Mapzen, hosted by AWS). Everything else: © <a target=\"_blank\" rel=\"noopener\" href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, 30 December 2026.",
  "checked": "30",
- "zs": "[900, 1400, 1900]"
+ "zs": "[900, 1400, 1900]",
+ "towns": "[]",
+ "llmin": "47.266, 13.185",
+ "llmax": "47.37200, 13.41200"
 }

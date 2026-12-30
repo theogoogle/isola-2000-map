@@ -115,5 +115,8 @@
  "html.snowsrc": "Météo-France’s average off-piste depths for the whole massif, applied by altitude and by the way each slope faces.",
  "html.sources": "Elevation, buildings, roads, water and forest: <a target=\"_blank\" rel=\"noopener\" href=\"https://geoservices.ign.fr/\">IGN</a> RGE ALTI and BD TOPO. Pistes, lifts, car parks and summits: © <a target=\"_blank\" rel=\"noopener\" href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, 30 December 2026.",
  "checked": "30",
- "zs": "[1500, 2000, 2500]"
+ "zs": "[1500, 2000, 2500]",
+ "towns": "[\"06420 Valdeblore\"]",
+ "llmin": "44.04, 7.193",
+ "llmax": "44.08400, 7.25500"
 }

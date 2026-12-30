@@ -1,4 +1,6 @@
-# Ski maps: one app, six resorts
+# MySuperSkis: one app, six resorts
+
+The owner named the app MySuperSkis on 30 December 2026. The repository keeps its first name because the address of the installed app depends on it.
 
 Isola 2000, Auron, La Colmiane, Valberg, Tignes – Val d'Isère and Flachau (Snow Space Salzburg + Shuttleberg). The list at the top of the panel switches resort, and the app reopens on the last one.
 
@@ -7,7 +9,7 @@ Isola 2000, Auron, La Colmiane, Valberg, Tignes – Val d'Isère and Flachau (Sn
 Where it lives:
 - `theogoogle.github.io/isola-2000-map/`: the one app. Isola at the root, the others in `auron/`, `colmiane/`, `valberg/`, `tignes/`, `flachau/`.
 - `theogoogle.github.io/tignes-val-disere-map/`: the older Tignes app, kept working. Its list opens the one app.
-- Claude artifacts: "Ski maps in 3D" (`a7d3d859-add1-45d3-b113-8cd14e072a33`, all resorts, was Isola only) and "Tignes and Val d'Isère in 3D" (`4a6d45d0-dc6c-474e-9f8f-ad9814c41a5d`).
+- Claude artifacts: "MySuperSkis" (`a7d3d859-add1-45d3-b113-8cd14e072a33`, all resorts, was Isola only) and "Tignes and Val d'Isère in 3D" (`4a6d45d0-dc6c-474e-9f8f-ad9814c41a5d`).
 
 All of it is built from `source/` in this repository. `index.html`, `sw.js`, `version.json` and the resort folders at the root are build output: never edit them by hand.
 
@@ -31,13 +33,16 @@ This repository is public. The chalet's street address must not be in it. The pr
 ## Opening status
 Where each resort's status comes from (`bulletins` in the slots, readers in `core/app.js`):
 - Isola, Tignes, Val d'Isère, Valberg: Lumiplan pages.
-- Auron: skipass.com, pistes only. Auron's lift status is not published in a readable form, so lifts are never greyed (`nolifts`).
+- Auron: the resort's own bulletin, a one-page Calaméo document shown on hiver.auron.com/bulletin-des-pistes/ (`readCalameo`, book id in the slots). It is posted the afternoon before, so from mid-afternoon it shows the next day. The table is real text; a few ticks sit in the background picture and are looked up there by colour. If it fails: skipass.com, pistes only (`nolifts`: lift status shown as not published).
 - La Colmiane: a daily picture. `readPicture` reads the ticks at fixed places, after checking the coloured letters beside each row. If the layout changes it fails and the last bulletin stays.
 - Flachau: snow-space.com/openlifts, which also gives the valley and mountain snow depths.
 
 The app reads the resorts' bulletin pages live, through the public page reader r.jina.ai (the pages refuse direct reading by other sites): when it opens, when you come back to it after 20 minutes, and with Refresh. `python3 source/test_live.py FOLDER` tests this.
 
 If that fails, Isola and Tignes use `status.json` on the `data` branch, written by `tools/bulletin.mjs` and `.github/workflows/bulletin.yml`, which are separate in each repository. GitHub's timer proved unreliable (about one run a day, hours late), so this copy is only a fallback. A change to the page format must be made in `source/core/app.js` and in both `tools/bulletin.mjs`.
+
+## My place
+`placeHome`, `findPlace` and `homeForm` in `source/core/app.js`. The pin is set by tapping the map or by address: data.geopf.fr (IGN, French addresses) and nominatim.openstreetmap.org (hotels, residences, Austria), only when Find is pressed. `towns` in the slots lists the communes added to a French address that is not found on its own. Kept in the browser only (`⟦id⟧-home`), never in this repository. The Claude artifacts can't fetch, so they offer the pin only. `python3 source/test_home.py FOLDER` tests this.
 
 ## Snow cover and weather
 The ground is painted from Météo-France's off-piste snow depths, given at 1,500, 2,000 and 2,500 m on north and on south slopes (`snowDepth`, `snowCover`, `paintSnow` in `source/core/app.js`). The depth needed for full cover (14 cm north, 30 cm south) was set to match the skiable limits in the bulletin of 30 December 2026.

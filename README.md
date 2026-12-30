@@ -1,4 +1,4 @@
-# Ski maps in 3D
+# MySuperSkis
 
 Interactive 3D ski maps with live GPS for Isola 2000, Auron, La Colmiane, Valberg, Tignes – Val d'Isère and Flachau. One app, with a list to switch resort. It installs as an app and works offline (`manifest.webmanifest`, `sw.js`).
 
