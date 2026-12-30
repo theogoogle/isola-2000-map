@@ -1,0 +1,51 @@
+{
+ "NX": 497,
+ "NY": 489,
+ "WX": 4967.61,
+ "WY": 4888.99,
+ "la0": 44.04,
+ "lo0": 7.193,
+ "kx": 80122.684,
+ "ky": 111113.455,
+ "zmin": 845,
+ "zmax": 2243,
+ "places": [
+  [
+   "Venanson",
+   4883,
+   1428,
+   "village"
+  ],
+  [
+   "Saint-Dalmas",
+   618,
+   3143,
+   "suburb"
+  ],
+  [
+   "La Colmiane",
+   2372,
+   3431,
+   "suburb"
+  ],
+  [
+   "Le Libaret",
+   3924,
+   240,
+   "hamlet"
+  ],
+  [
+   "Les Condamines",
+   4345,
+   969,
+   "hamlet"
+  ]
+ ],
+ "km": 13.9,
+ "unlisted": [],
+ "missing": [
+  "Accès direct télésiège",
+  "La Kiwi"
+ ],
+ "nb": 653
+}

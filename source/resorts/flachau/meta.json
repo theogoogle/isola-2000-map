@@ -1,0 +1,243 @@
+{
+ "NX": 687,
+ "NY": 471,
+ "WX": 17161.69,
+ "WY": 11784.77,
+ "la0": 47.266,
+ "lo0": 13.185,
+ "kx": 75602.174,
+ "ky": 111177.062,
+ "zmin": 555,
+ "zmax": 2040,
+ "places": [
+  [
+   "Ginau",
+   5676,
+   10403,
+   "hamlet"
+  ],
+  [
+   "Flachau",
+   15671,
+   8655,
+   "village"
+  ],
+  [
+   "Plankenau",
+   521,
+   6755,
+   "hamlet"
+  ],
+  [
+   "Feuersang",
+   15028,
+   10744,
+   "hamlet"
+  ],
+  [
+   "Hofmark",
+   9717,
+   4938,
+   "hamlet"
+  ],
+  [
+   "Schied",
+   1213,
+   127,
+   "hamlet"
+  ],
+  [
+   "Hallmoos",
+   5092,
+   6582,
+   "hamlet"
+  ],
+  [
+   "Wagrain",
+   8933,
+   7519,
+   "village"
+  ],
+  [
+   "Sankt Johann im Pongau",
+   1320,
+   9100,
+   "town"
+  ],
+  [
+   "Schwaighof",
+   10683,
+   9948,
+   "hamlet"
+  ],
+  [
+   "Rettenstein",
+   2728,
+   8029,
+   "hamlet"
+  ],
+  [
+   "Floitensberg",
+   5394,
+   8409,
+   "hamlet"
+  ],
+  [
+   "Reinbach",
+   331,
+   8599,
+   "hamlet"
+  ],
+  [
+   "Kleinarl",
+   10159,
+   1339,
+   "village"
+  ],
+  [
+   "Hof",
+   9018,
+   8219,
+   "hamlet"
+  ],
+  [
+   "Au",
+   2921,
+   1405,
+   "hamlet"
+  ],
+  [
+   "Vorderkleinarl",
+   8083,
+   3725,
+   "hamlet"
+  ],
+  [
+   "Maschl",
+   2797,
+   10683,
+   "hamlet"
+  ],
+  [
+   "Einöden",
+   637,
+   11324,
+   "hamlet"
+  ],
+  [
+   "Moos",
+   9307,
+   9033,
+   "hamlet"
+  ],
+  [
+   "Widmoos",
+   9896,
+   7950,
+   "hamlet"
+  ],
+  [
+   "Halldorf",
+   248,
+   8021,
+   "hamlet"
+  ],
+  [
+   "Ober-Alpendorf",
+   1314,
+   6712,
+   "hamlet"
+  ],
+  [
+   "Palfnerdörfl",
+   766,
+   10107,
+   "hamlet"
+  ],
+  [
+   "Alpendorf",
+   788,
+   6282,
+   "hamlet"
+  ],
+  [
+   "Moadörfl",
+   11771,
+   10352,
+   "hamlet"
+  ],
+  [
+   "Hubdörfl",
+   9951,
+   9646,
+   "hamlet"
+  ],
+  [
+   "Flachauwinkl",
+   15999,
+   3867,
+   "village"
+  ],
+  [
+   "Schied",
+   2360,
+   1736,
+   "hamlet"
+  ],
+  [
+   "Palfner Dörfl",
+   905,
+   10513,
+   "hamlet"
+  ],
+  [
+   "Kirchboden",
+   8894,
+   7451,
+   "hamlet"
+  ],
+  [
+   "Goldanger",
+   8130,
+   7628,
+   "neighbourhood"
+  ],
+  [
+   "Grafenberg",
+   8234,
+   7234,
+   "hamlet"
+  ],
+  [
+   "Fürbach",
+   9086,
+   6868,
+   "hamlet"
+  ],
+  [
+   "Egg",
+   9405,
+   7923,
+   "hamlet"
+  ],
+  [
+   "Markt",
+   8379,
+   7514,
+   "hamlet"
+  ]
+ ],
+ "km": 111.9,
+ "unlisted": [
+  "Powder Piste",
+  "Fürstwand Piste",
+  "Family Run Kleinarl"
+ ],
+ "missing": [
+  "Family Run Bubble",
+  "Family Run Champion",
+  "Schüttalm Piste",
+  "Lumberjack Piste"
+ ],
+ "nb": 2200
+}

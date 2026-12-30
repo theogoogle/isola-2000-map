@@ -1,20 +1,41 @@
 {
   "id": "/isola-2000-map/",
-  "name": "Isola 2000 in 3D",
-  "short_name": "Isola 2000",
-  "description": "3D ski map of Isola 2000 with live GPS",
+  "name": "Ski maps in 3D",
+  "short_name": "Ski maps",
+  "description": "3D ski maps of Isola 2000, Auron, La Colmiane, Valberg, Tignes – Val d’Isère and Flachau, with live GPS",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "display_override": ["fullscreen", "standalone"],
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "orientation": "any",
   "background_color": "#2a78bd",
   "theme_color": "#2a78bd",
-  "categories": ["sports", "navigation"],
+  "categories": [
+    "sports",
+    "navigation"
+  ],
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

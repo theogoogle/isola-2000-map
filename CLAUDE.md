@@ -1,33 +1,49 @@
-# Ski maps: Isola 2000 and Tignes – Val d'Isère
+# Ski maps: one app, six resorts
 
-**Standing rule from the owner: every change asked for on one ski map goes to both, in all four places** (two GitHub Pages apps, two Claude artifacts), unless he says it is for one resort only.
+Isola 2000, Auron, La Colmiane, Valberg, Tignes – Val d'Isère and Flachau (Snow Space Salzburg + Shuttleberg). The list at the top of the panel switches resort, and the app reopens on the last one.
 
-Both apps are built from `source/` in this repository. `index.html`, `sw.js` and `version.json` at the root of each repository are build output: never edit them by hand.
+**Standing rule from the owner: every change asked for on one ski map goes to all resorts, in all places,** unless he says it is for one resort only.
 
-- `source/core/`: shared code (`app.js`, `index.html`, `pages.js`, `sw.js`). Write features here once. `⟦name⟧` marks a value that differs per resort.
-- `source/resorts/<isola|tignes>/`: `slots.json` (the values) and the map data.
-- Browser storage keys start with `⟦id⟧-`, because both apps live on the same address and would otherwise overwrite each other. The same goes for service worker caches.
+Where it lives:
+- `theogoogle.github.io/isola-2000-map/`: the one app. Isola at the root, the others in `auron/`, `colmiane/`, `valberg/`, `tignes/`, `flachau/`.
+- `theogoogle.github.io/tignes-val-disere-map/`: the older Tignes app, kept working. Its list opens the one app.
+- Claude artifacts: "Ski maps in 3D" (`a7d3d859-add1-45d3-b113-8cd14e072a33`, all resorts, was Isola only) and "Tignes and Val d'Isère in 3D" (`4a6d45d0-dc6c-474e-9f8f-ad9814c41a5d`).
+
+All of it is built from `source/` in this repository. `index.html`, `sw.js`, `version.json` and the resort folders at the root are build output: never edit them by hand.
+
+- `source/core/`: shared code (`app.js`, `index.html`, `pages.js`, `sw.js`, `loader.html` for the artifact). Write features here once. `⟦name⟧` marks a value that differs per resort. Many lines are very long: never add a `//` comment in the middle of one.
+- `source/resorts/<r>/`: `slots.json` (the values) and the map data. For auron, colmiane, valberg and flachau, `slots.json` is written by `source/data/slots.py`: edit that, not the json.
+- Browser storage keys start with `⟦id⟧-`, because all apps live on the same address. Ticks and favourites are therefore shared between the older Tignes app and the one app.
 
 ## Making a change
 1. Clone both `theogoogle/isola-2000-map` and `theogoogle/tignes-val-disere-map` and pull the latest.
-2. Edit `source/core/` (or a resort's `slots.json` or data).
-3. `python3 source/build.py --private PRIVATE.json --repos <isola clone> <tignes clone>` writes both sites and `source/out/<resort>/claude/`.
-4. `python3 source/test.py FOLDER`, where FOLDER holds copies of both sites. It fails on any page error.
-5. Push both repositories, then publish `index.html`, `app.js` and any changed data to both Claude artifacts: "Isola 2000 in 3D" (`a7d3d859-add1-45d3-b113-8cd14e072a33`) and "Tignes and Val d'Isère in 3D" (`4a6d45d0-dc6c-474e-9f8f-ad9814c41a5d`).
+2. Edit `source/core/`, `source/data/slots.py` (then run it) or a resort's data.
+3. `python3 source/build.py --private PRIVATE.json --repos <isola clone> <tignes clone>` writes both sites, `source/out/claude/` and `source/out/tignes-claude/`.
+4. Copy both sites into a FOLDER, then `python3 source/test_all.py FOLDER` (six resorts, desktop and phone, switching) and `python3 source/test.py FOLDER`. They fail or print PAGE ERROR on any page error.
+5. Push both repositories, then publish `source/out/claude/` and `source/out/tignes-claude/` to the two artifacts.
+
+## Adding a resort
+`source/data/`: `config.py` (official names, colours, bulletin keys, planner settings), then `bake.py RESORT RAW`, `plan.py RESORT`, `views.py RESORT RAW`, in that order, then `slots.py`. RAW holds elevation and map extracts (IGN RGE ALTI and BD TOPO in France, OpenStreetMap, Terrain Tiles in Austria), which are not in the repository. Add the id to `RES` in `build.py`, `RESORTS` in `core/app.js`, the redirect in `build.py` and the list in `core/loader.html`.
 
 ## Privacy
 This repository is public. The chalet's street address must not be in it. The private Isola artifact shows it: its `private.json` file holds the values to pass to `--private`. Never commit that file.
 
 ## Opening status
+Where each resort's status comes from (`bulletins` in the slots, readers in `core/app.js`):
+- Isola, Tignes, Val d'Isère, Valberg: Lumiplan pages.
+- Auron: skipass.com, pistes only. Auron's lift status is not published in a readable form, so lifts are never greyed (`nolifts`).
+- La Colmiane: a daily picture. `readPicture` reads the ticks at fixed places, after checking the coloured letters beside each row. If the layout changes it fails and the last bulletin stays.
+- Flachau: snow-space.com/openlifts, which also gives the valley and mountain snow depths.
+
 The app reads the resorts' bulletin pages live, through the public page reader r.jina.ai (the pages refuse direct reading by other sites): when it opens, when you come back to it after 20 minutes, and with Refresh. `python3 source/test_live.py FOLDER` tests this.
 
-If that fails it uses `status.json` on the `data` branch, written by `tools/bulletin.mjs` and `.github/workflows/bulletin.yml`, which are separate in each repository. GitHub's timer proved unreliable (about one run a day, hours late), so this copy is only a fallback. A change to the page format must be made in `source/core/app.js` and in both `tools/bulletin.mjs`.
+If that fails, Isola and Tignes use `status.json` on the `data` branch, written by `tools/bulletin.mjs` and `.github/workflows/bulletin.yml`, which are separate in each repository. GitHub's timer proved unreliable (about one run a day, hours late), so this copy is only a fallback. A change to the page format must be made in `source/core/app.js` and in both `tools/bulletin.mjs`.
 
 ## Snow cover and weather
 The ground is painted from Météo-France's off-piste snow depths, given at 1,500, 2,000 and 2,500 m on north and on south slopes (`snowDepth`, `snowCover`, `paintSnow` in `source/core/app.js`). The depth needed for full cover (14 cm north, 30 cm south) was set to match the skiable limits in the bulletin of 30 December 2026.
-- Depths: the Alti-Mag massif page through r.jina.ai. Avalanche risk and skiable limits: `static.avalanche.report/eaws_bulletins` (regions FR-23 Mercantour, FR-06 Haute-Tarentaise). Read when the app opens, at most every 3 hours.
+- Depths: the Alti-Mag massif page through r.jina.ai. Avalanche risk and skiable limits: `static.avalanche.report/eaws_bulletins` (regions FR-23 Mercantour for the four southern resorts, FR-06 Haute-Tarentaise, AT-05-12 for Flachau). Read when the app opens, at most every 3 hours.
 - `snow0` in each `slots.json` holds the starting figures. The Claude artifacts can't fetch, so they show only these.
 - `python3 source/test_snow.py FOLDER` tests this and the Weather tab.
 
 ## Planned lifts
-`next` in each `slots.json` lists lifts due to be replaced, removed or added, each with a source link. They show under "Planned lifts" in the Lifts tab and on the lift's own card; `tag` also puts a label on the map. Researched by hand on 29 December 2026: when updating, change the "Checked on" date in `rows` in `source/core/app.js`. `python3 source/test_next.py FOLDER` tests this.
+`next` in each `slots.json` lists lifts due to be replaced, removed or added, each with a source link. They show under "Planned lifts" in the Lifts tab and on the lift's own card; `tag` also puts a label on the map. Researched by hand on 29 and 30 December 2026: when updating, change `checked` in the slots. Nothing was found for La Colmiane and Valberg. `python3 source/test_next.py FOLDER` tests this.

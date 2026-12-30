@@ -1,0 +1,128 @@
+{
+ "NX": 497,
+ "NY": 452,
+ "WX": 7449.97,
+ "WY": 6777.93,
+ "la0": 44.043,
+ "lo0": 6.905,
+ "kx": 80107.173,
+ "ky": 111113.679,
+ "zmin": 1050,
+ "zmax": 2074,
+ "places": [
+  [
+   "Valberg",
+   2014,
+   5847,
+   "suburb"
+  ],
+  [
+   "Beuil",
+   6813,
+   5721,
+   "village"
+  ],
+  [
+   "Les Launes",
+   4931,
+   5311,
+   "hamlet"
+  ],
+  [
+   "Laune-Inférieure",
+   4770,
+   5119,
+   "neighbourhood"
+  ],
+  [
+   "L'Illion",
+   4329,
+   528,
+   "hamlet"
+  ],
+  [
+   "Hameau des Atres",
+   2964,
+   4654,
+   "hamlet"
+  ],
+  [
+   "Saint-Jean",
+   120,
+   4094,
+   "hamlet"
+  ],
+  [
+   "Le Couletas",
+   53,
+   4704,
+   "hamlet"
+  ],
+  [
+   "Laune-Supérieure",
+   5202,
+   5325,
+   "neighbourhood"
+  ],
+  [
+   "La Paillière",
+   6608,
+   5726,
+   "neighbourhood"
+  ],
+  [
+   "Bergians Soutran",
+   6154,
+   3860,
+   "hamlet"
+  ],
+  [
+   "La Fuont",
+   5534,
+   4153,
+   "hamlet"
+  ],
+  [
+   "Bergians Soubran",
+   5664,
+   4557,
+   "hamlet"
+  ],
+  [
+   "Charvin",
+   308,
+   6658,
+   "hamlet"
+  ],
+  [
+   "Clot de la Mule",
+   2007,
+   6050,
+   "neighbourhood"
+  ],
+  [
+   "Adrech de Lagas",
+   2812,
+   5269,
+   "neighbourhood"
+  ],
+  [
+   "Ciriei",
+   7354,
+   5094,
+   "hamlet"
+  ],
+  [
+   "Combarionne",
+   2722,
+   5042,
+   "neighbourhood"
+  ]
+ ],
+ "km": 54.2,
+ "unlisted": [
+  "Cinivières"
+ ],
+ "missing": [],
+ "nb": 1749
+}

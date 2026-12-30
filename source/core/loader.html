@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ski maps in 3D</title>
+<meta name="claude:search" content="Interactive 3D ski maps of Isola 2000, Auron, La Colmiane, Valberg, Tignes and Val d’Isère, and Flachau, built with three.js.">
+<style>body{margin:0;background:#cfe5f3;color:#14233a;font:17px/1.4 sans-serif}#wait{position:fixed;inset:0;display:grid;place-items:center}</style></head>
+<body><div id="wait">Loading the map…</div>
+<script>
+/* Opens one resort from its own folder. Choosing another one in the list stores it and reloads. */
+(async () => {
+  const ALL = ['isola', 'auron', 'colmiane', 'valberg', 'tignes', 'flachau']; let k = location.hash.slice(1); if (!ALL.includes(k)) { try { k = localStorage.getItem('ski-resort'); } catch (e) {} } if (!ALL.includes(k)) k = 'isola';
+  window.SKI_DIR = k + '/'; window.SKI_SWITCH = n => { try { localStorage.setItem('ski-resort', n); } catch (e) {} try { location.hash = n; } catch (e) {} location.reload(); };
+  const run = (src, text) => new Promise((ok, no) => { const s = document.createElement('script'); if (src) { s.src = src; s.onload = ok; s.onerror = () => no(Error(src)); } else s.textContent = text; document.body.append(s); if (!src) ok(); });
+  try {
+    const r = await fetch(SKI_DIR + 'page.html'); if (!r.ok) throw Error(r.status); const d = new DOMParser().parseFromString(await r.text(), 'text/html'), js = [...d.querySelectorAll('script')].map(s => { const u = s.getAttribute('src'), t = s.textContent; s.remove(); return [u, t]; });
+    document.title = d.title; for (const e of d.head.querySelectorAll('style,link')) document.head.append(document.adoptNode(e)); document.head.querySelector('style').remove(); document.body.replaceChildren(...[...d.body.childNodes].map(n => document.adoptNode(n)));
+    for (const [u, t] of js) await run(u && (/^https?:/.test(u) ? u : SKI_DIR + u), t);
+  } catch (e) { document.body.innerHTML = '<p style="padding:24px">The map could not be loaded. Reload the page to try again.</p>'; }
+})();
+</script></body></html>
