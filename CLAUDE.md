@@ -19,7 +19,7 @@ All of it is built from `source/` in this repository. `index.html`, `sw.js`, `ve
 1. Clone both `theogoogle/isola-2000-map` and `theogoogle/tignes-val-disere-map` and pull the latest.
 2. Edit `source/core/`, `source/data/slots.py` (then run it) or a resort's data.
 3. `python3 source/build.py --private PRIVATE.json --repos <isola clone> <tignes clone>` writes both sites, `source/out/claude/` and `source/out/tignes-claude/`.
-4. Copy both sites into a FOLDER, then `python3 source/test_all.py FOLDER` (six resorts, desktop and phone, switching) and `python3 source/test.py FOLDER`. They fail or print PAGE ERROR on any page error.
+4. Copy both sites into a FOLDER, then `python3 source/test_all.py FOLDER` (six resorts, desktop and phone, switching), `python3 source/test_offline.py FOLDER` and `python3 source/test.py FOLDER`. They fail or print PAGE ERROR on any page error.
 5. Push both repositories, then publish `source/out/claude/` and `source/out/tignes-claude/` to the two artifacts.
 
 ## Adding a resort
