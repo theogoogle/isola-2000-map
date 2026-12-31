@@ -66,6 +66,9 @@ The ground is painted from Météo-France's off-piste snow depths, given at 1,50
 - Open-Meteo: `readWx` asks for the bottom, middle and top of the lifts, now and by the hour. `wxFor` picks the hour shown. `digest` finds the rain and snow limit from the wet-bulb temperature. The Claude artifacts can't fetch, so they show sun and shade but no weather.
 - `python3 source/test_sky.py FOLDER` tests all this against separate calculations. `window.__now` sets the clock in tests.
 
+## Share of the resort skied
+`pctText` and `doneHTML` in `source/core/app.js`: ticked pistes over all mapped pistes (open or not), in total under the resort’s name and by colour in the Pistes tab. By number of pistes, not length. `python3 source/test_pct.py FOLDER` tests this.
+
 ## Recording the day
 `source/core/diary.js`. Off until asked for with the red button, and for one day at a time (`ski-rec` in the browser's storage holds the date, for all resorts).
 - `meFix` hands every accepted position to `noteFix`. `guess` names the piste or lift: from the direction of travel when moving, from distance when standing still (never near the chalet or buildings). It must give the same answer for 3.5 seconds, except when the phone is put away after one look. If two fit, it asks.
