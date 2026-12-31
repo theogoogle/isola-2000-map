@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T15:57",
+ "at": "2026-12-31T16:13",
  "items": {
   "lift": {
    "TSD COMBE GROSSE": {
@@ -44,9 +44,7 @@
     "z": "16:30"
    },
    "TK PARCS": {
-    "s": "opened",
-    "a": "09:20",
-    "z": "17:15"
+    "s": "scheduled"
    },
    "TK PLATEAU": {
     "s": "opened",
@@ -64,7 +62,7 @@
     "z": "16:45"
    },
    "TSF MENE": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:30",
     "z": "16:00"
    },
@@ -76,10 +74,11 @@
    "TSF SISTRON": {
     "s": "scheduled",
     "a": "09:30",
-    "z": "15:45"
+    "z": "15:45",
+    "m": "VENT FORT"
    },
    "TK SAINT SAUVEUR": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:15",
     "z": "16:00"
    },
@@ -264,9 +263,7 @@
     "c": "red"
    },
    "PISTE A GEANTS": {
-    "s": "opened",
-    "a": "09:20",
-    "z": "17:15",
+    "s": "scheduled",
     "g": 1,
     "c": "red"
    },
@@ -299,14 +296,14 @@
     "c": "green"
    },
    "CLAIRIERE": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:30",
     "z": "16:00",
     "g": 1,
     "c": "blue"
    },
    "SAINT SAUVEUR": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:15",
     "z": "16:00",
     "g": 1,
@@ -340,7 +337,7 @@
     "c": "red"
    },
    "CLOUTAS": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:15",
     "z": "16:00",
     "c": "red"
@@ -369,6 +366,7 @@
     "s": "scheduled",
     "a": "09:30",
     "z": "15:45",
+    "m": "VENT FORT",
     "g": 1,
     "c": "red"
    },
@@ -385,7 +383,7 @@
     "c": "black"
    },
    "SUPER VALLON": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:15",
     "z": "16:00",
     "c": "black"
@@ -429,5 +427,5 @@
    }
   }
  },
- "read": "2026-12-30T14:59:02.905Z"
+ "read": "2026-12-31T15:13:36.319Z"
 }
