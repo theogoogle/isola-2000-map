@@ -13,7 +13,7 @@ Where it lives:
 
 All of it is built from `source/` in this repository. `index.html`, `sw.js`, `version.json` and the resort folders at the root are build output: never edit them by hand.
 
-- `source/core/`: shared code (`app.js` with `air.js`, `sun.js`, `lifts.js`, `weather.js`, `gaze.js`, `turn.js` and `diary.js` put in at the `/*<name.js>*/` marks, all in one scope, so names must not clash; `index.html`, `pages.js`, `sw.js`, `loader.html` for the artifact). Write features here once. `⟦name⟧` marks a value that differs per resort. Many lines are very long: never add a `//` comment in the middle of one.
+- `source/core/`: shared code (`app.js` with `air.js`, `sun.js`, `lifts.js`, `weather.js`, `gaze.js`, `turn.js`, `diary.js`, `route.js` and `after.js` put in at the `/*<name.js>*/` marks, all in one scope, so names must not clash; `index.html`, `pages.js`, `sw.js`, `loader.html` for the artifact). Write features here once. `⟦name⟧` marks a value that differs per resort. Many lines are very long: never add a `//` comment in the middle of one.
 - `source/resorts/<r>/`: `slots.json` (the values) and the map data. For auron, colmiane, valberg and flachau, `slots.json` is written by `source/data/slots.py`: edit that, not the json.
 - Browser storage keys start with `⟦id⟧-`, because all apps live on the same address. Ticks and favourites are therefore shared between the older Tignes app and the one app.
 
@@ -25,7 +25,7 @@ All of it is built from `source/` in this repository. `index.html`, `sw.js`, `ve
 5. Push both repositories, then publish `source/out/claude/` and `source/out/tignes-claude/` to the two artifacts.
 
 ## Adding a resort
-`source/data/`: `config.py` (official names, colours, bulletin keys, planner settings), then `bake.py RESORT RAW`, `plan.py RESORT`, `views.py RESORT RAW`, `lifts.py` (seats, bubbles, button or T-bar, tunnels), `wide.py` (mountains around the map), in that order, then `slots.py`. RAW holds elevation and map extracts (IGN RGE ALTI and BD TOPO in France, OpenStreetMap, Terrain Tiles in Austria), which are not in the repository. Add the id to `RES` in `build.py`, `RESORTS` in `core/app.js`, the redirect in `build.py` and the list in `core/loader.html`.
+`source/data/`: `config.py` (official names, colours, bulletin keys, planner settings), then `bake.py RESORT RAW`, `plan.py RESORT`, `views.py RESORT RAW`, `lifts.py` (seats, bubbles, button or T-bar, tunnels), `wide.py` (mountains around the map), `food.py RAW.json` (food and WC), in that order, then `slots.py`. RAW holds elevation and map extracts (IGN RGE ALTI and BD TOPO in France, OpenStreetMap, Terrain Tiles in Austria), which are not in the repository. Add the id to `RES` in `build.py`, `RESORTS` in `core/app.js`, the redirect in `build.py` and the list in `core/loader.html`.
 
 ## Privacy
 This repository is public. The chalet's street address must not be in it. The private Isola artifact shows it: its `private.json` file holds the values to pass to `--private`. Never commit that file.
@@ -76,3 +76,19 @@ The ground is painted from Météo-France's off-piste snow depths, given at 1,50
 
 ## Compass
 `source/core/turn.js`: the needle makes the map follow the phone's direction and tilt; a second tap faces north. A one-finger drag stops it. Phones without a compass, computers and the Claude artifacts just face north. `toast` (short messages at the top of the map) is here too.
+
+## Get me home and the way there
+`source/core/route.js`. Buttons on the map, "Way home from the bottom" on a piste card, "Show the way" on food, WC and best-run cards.
+- `getNet` turns pistes (12 m steps), link paths and lifts into a network once; `search` is a least-trouble search that keeps the clock; `findWay` adds the start (`startsAt`), the walk at the end (`goalAt`) and the reasons when there is no way; `stepsOf` gives the steps in the format of the ski plans, so `setPlan` and `playLoop` draw them.
+- Uses only what is open (`st`), respects No tire-fesses, and avoids pistes above the chosen level (`ski-level` in the browser, for all resorts, blue at first) unless nothing else leads there. Paces and queues are those of the plans.
+- Closing times (`hoursOf`): the bulletin, else `trip.hours` in the slots (La Colmiane, Flachau: general hours, checked 31 December 2026, set in `slots.py`), else a careful guess. 10 minutes are kept in hand (`SAFE`).
+- Cabins and the funicular may be ridden down as a last resort; the card says to ask first.
+- `homeCheck` warns once when the last lift home is near. Only while the app is open with the position: a web app can't do it when closed.
+- Beuil-les-Launes has no mapped way to Valberg and back, so the app says there is none.
+
+## Best run, snow guess, food and WC
+`source/core/after.js`.
+- `snowRun` steps through the last 49 hours of the forecast for the upper and the lower half of a piste: melt water, refrozen ice and new snow, from the wet-bulb temperature, sun on that slope (`beamOn`), clouds, snowfall and grooming. The constants were set by hand to give sensible answers in eight kinds of weather, not fitted to measurements. The words are in `SNOWS`.
+- `bestRuns` scores open pistes up to the level for sun, snow, not skied yet, level, length and distance, and drops those from which home can no longer be reached. Outside lift hours it answers for the next morning.
+- `food` and `wc` records in `resort.json` come from OpenStreetMap by `source/data/food.py` (its text gives the query). Run it again to update, change the date in `after.js` and `index.html`, then `slots.py`; for Isola and Tignes set the size in `js.json` by hand.
+- `python3 source/test_way.py FOLDER` tests this and the ways.

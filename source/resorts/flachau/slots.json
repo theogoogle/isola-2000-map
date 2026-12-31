@@ -1,6 +1,6 @@
 {
  "js.NX": "687, NY = 471, WX = 17161.69, WY = 11784.77",
- "js.json": "1076406, 'forest.json':63905, 'resort.json':1236960, 'status.json':6432}; let got = 0;\nconst total = Object.values(sizes).reduce((x, y) => x + y),",
+ "js.json": "1076406, 'forest.json':63905, 'resort.json':1247279, 'status.json':6432}; let got = 0;\nconst total = Object.values(sizes).reduce((x, y) => x + y),",
  "js.Error": " + ' ' + r.status); ",
  "js.textContent": "'Loading the mountain… ' + ",
  "js.round": "total * 100)) + '%'",
@@ -118,5 +118,7 @@
  "zs": "[900, 1400, 1900]",
  "towns": "[]",
  "llmin": "47.266, 13.185",
- "llmax": "47.37200, 13.41200"
+ "llmax": "47.37200, 13.41200",
+ "trip": "{\"reach\": 120, \"both\": [\"G-Link\", \"Panorama Link\", \"Achterjet\"], \"hours\": {\"a\": \"08:30\", \"z\": \"16:00\", \"later\": [2, \"16:15\"]}}",
+ "html.hours": "Closing times are the general hours of <a href=\"https://www.snow-space.com/operationhours\">Snow Space Salzburg</a> and <a href=\"https://www.shuttleberg.com/en/info-service/opening-hours\">Shuttleberg</a>, 8:30 to 16:00, and 16:15 from February."
 }

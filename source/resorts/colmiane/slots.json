@@ -1,6 +1,6 @@
 {
  "js.NX": "497, NY = 489, WX = 4967.61, WY = 4888.99",
- "js.json": "779102, 'forest.json':24737, 'resort.json':292401, 'status.json':926}; let got = 0;\nconst total = Object.values(sizes).reduce((x, y) => x + y),",
+ "js.json": "779102, 'forest.json':24737, 'resort.json':292882, 'status.json':926}; let got = 0;\nconst total = Object.values(sizes).reduce((x, y) => x + y),",
  "js.Error": " + ' ' + r.status); ",
  "js.textContent": "'Loading the mountain… ' + ",
  "js.round": "total * 100)) + '%'",
@@ -118,5 +118,7 @@
  "zs": "[1500, 2000, 2500]",
  "towns": "[\"06420 Valdeblore\"]",
  "llmin": "44.04, 7.193",
- "llmax": "44.08400, 7.25500"
+ "llmax": "44.08400, 7.25500",
+ "trip": "{\"hours\": {\"a\": \"08:45\", \"z\": \"16:45\"}}",
+ "html.hours": "Closing times are the resort’s general hours, 8:45 to 16:45, <a href=\"https://www.explorenicecotedazur.com/?p=76261\">as listed for this winter</a>."
 }

@@ -3,6 +3,9 @@
   python3 slots.py            (run after bake.py, plan.py and views.py)"""
 import json,os,math
 H=os.path.dirname(os.path.abspath(__file__));R=lambda r,f:os.path.join(H,'..','resorts',r,f)
+# settings of core/route.js: reach (m between a lift end and a piste), lifts to ride both ways, general hours where no bulletin gives them
+TRIPS={'colmiane': {'hours': {'a': '08:45', 'z': '16:45'}}, 'flachau': {'reach': 120, 'both': ['G-Link', 'Panorama Link', 'Achterjet'], 'hours': {'a': '08:30', 'z': '16:00', 'later': [2, '16:15']}}}
+HOURSRC={'colmiane': 'Closing times are the resort’s general hours, 8:45 to 16:45, <a href="https://www.explorenicecotedazur.com/?p=76261">as listed for this winter</a>.', 'flachau': 'Closing times are the general hours of <a href="https://www.snow-space.com/operationhours">Snow Space Salzburg</a> and <a href="https://www.shuttleberg.com/en/info-service/opening-hours">Shuttleberg</a>, 8:30 to 16:00, and 16:15 from February.'}
 T=json.load(open(R('tignes','slots.json')));J=lambda v:json.dumps(v,ensure_ascii=False);js=lambda t:"'"+t.replace("'","\\'")+"'"
 A='<a target="_blank" rel="noopener" href="';HOURS="Math.floor(o.min / 60)} h ${String(o.min % 60).padStart(2, '0')} min`"
 MF='https://meteofrance.com/meteo-montagne/';SNOW0={'n':[5,40,80],'s':[0,20,50],'until':'2026-12-30T18:00:00+01:00'}
@@ -95,6 +98,6 @@ for r,d in D.items():
      'html.which':f'resort does not publish.</p>\n<p>The drive to {dest}','html.router':'OpenStreetMap’s' if big else 'IGN’s','html.from2':f"{d['towns']} reaches it by cabin",'html.Check':'resort’s',
      'html.station':d['off'].replace('&','&amp;')+'">'+d['offn']+'</a></div>\n<button id="update" hidden>New version ready. Tap to update</button>\n','html.alps':d['alps'],
      'html.sources':FRSRC if not big else 'Elevation: Terrain Tiles (Mapzen, hosted by AWS). Everything else: © '+A+'https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, 30 December 2026.',
-     'bulletins':J(d['live']),'snow0':J({'n':[50,90,130],'s':[50,90,130],'until':'2026-12-30T18:00:00+01:00','limits':''} if big else {**SNOW0,'limits':''}),'weather':J(d['weather']),'next':J(d['next']),'checked':'30','zs':'[900, 1400, 1900]' if big else '[1500, 2000, 2500]'})
+     'trip':J(TRIPS.get(r,{})),'html.hours':HOURSRC.get(r,'Closing times come from the resort’s bulletin.'),'bulletins':J(d['live']),'snow0':J({'n':[50,90,130],'s':[50,90,130],'until':'2026-12-30T18:00:00+01:00','limits':''} if big else {**SNOW0,'limits':''}),'weather':J(d['weather']),'next':J(d['next']),'checked':'30','zs':'[900, 1400, 1900]' if big else '[1500, 2000, 2500]'})
     if big:s['html.snowsrc']='the resort’s own depths for the valley and the mountain, spread by altitude. They are measured on the pistes, so off-piste there is often less.'
     json.dump(s,open(R(r,'slots.json'),'w'),ensure_ascii=False,indent=1);print(r,len(s))

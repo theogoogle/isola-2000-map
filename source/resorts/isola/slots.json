@@ -1,6 +1,6 @@
 {
  "js.NX": "480, NY = 386, WX = 7195.97, WY = 5778.09",
- "js.json": "601e3, 'forest.json':24e3, 'resort.json':503e3}; let got = 0;\nconst",
+ "js.json": "601e3, 'forest.json':24e3, 'resort.json':503982}; let got = 0;\nconst",
  "js.Error": ");\n  if (!r.body) return r.json();\n  ",
  "js.textContent": "`Loading the mountain… ${",
  "js.round": "11280))}%`",
@@ -118,5 +118,7 @@
  "zs": "[1500, 2000, 2500]",
  "towns": "[\"06420 Isola\"]",
  "llmin": "44.16, 7.105",
- "llmax": "44.21200, 7.19500"
+ "llmax": "44.21200, 7.19500",
+ "trip": "{}",
+ "html.hours": "Closing times come from the resort’s bulletin."
 }
