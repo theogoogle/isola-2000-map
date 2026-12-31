@@ -13,7 +13,7 @@ Where it lives:
 
 All of it is built from `source/` in this repository. `index.html`, `sw.js`, `version.json` and the resort folders at the root are build output: never edit them by hand.
 
-- `source/core/`: shared code (`app.js` with `air.js`, `sun.js`, `lifts.js`, `weather.js` and `gaze.js` put in at the `/*<name.js>*/` marks, all in one scope, so names must not clash; `index.html`, `pages.js`, `sw.js`, `loader.html` for the artifact). Write features here once. `⟦name⟧` marks a value that differs per resort. Many lines are very long: never add a `//` comment in the middle of one.
+- `source/core/`: shared code (`app.js` with `air.js`, `sun.js`, `lifts.js`, `weather.js`, `gaze.js`, `turn.js` and `diary.js` put in at the `/*<name.js>*/` marks, all in one scope, so names must not clash; `index.html`, `pages.js`, `sw.js`, `loader.html` for the artifact). Write features here once. `⟦name⟧` marks a value that differs per resort. Many lines are very long: never add a `//` comment in the middle of one.
 - `source/resorts/<r>/`: `slots.json` (the values) and the map data. For auron, colmiane, valberg and flachau, `slots.json` is written by `source/data/slots.py`: edit that, not the json.
 - Browser storage keys start with `⟦id⟧-`, because all apps live on the same address. Ticks and favourites are therefore shared between the older Tignes app and the one app.
 
@@ -65,3 +65,14 @@ The ground is painted from Météo-France's off-piste snow depths, given at 1,50
 - Clouds: `AIR.cloud` is the share of the sky covered at the shown time (null when unknown or switched off), `AIR.beam` how much direct sun is left: at 0 no shadow is cast. `cloudAt` gives the hours of a piste card. Percentages stay the geometry; the text says when clouds hide the sun.
 - Open-Meteo: `readWx` asks for the bottom, middle and top of the lifts, now and by the hour. `wxFor` picks the hour shown. `digest` finds the rain and snow limit from the wet-bulb temperature. The Claude artifacts can't fetch, so they show sun and shade but no weather.
 - `python3 source/test_sky.py FOLDER` tests all this against separate calculations. `window.__now` sets the clock in tests.
+
+## Recording the day
+`source/core/diary.js`. Off until asked for with the red button, and for one day at a time (`ski-rec` in the browser's storage holds the date, for all resorts).
+- `meFix` hands every accepted position to `noteFix`. `guess` names the piste or lift: from the direction of travel when moving, from distance when standing still (never near the chalet or buildings). It must give the same answer for 3.5 seconds, except when the phone is put away after one look. If two fit, it asks.
+- `⟦id⟧-log` holds the days: kind, name, first and last time seen, and whether this entry set the tick. No positions are stored. Lift ticks are in `⟦id⟧-rode`, piste ticks in `⟦id⟧-done`.
+- On a recorded day the app looks for the position by itself when opened, if the browser already allows it, without keeping the screen on.
+- In simulated 8-second looks on every lift and piste, 1% or fewer were wrong in each resort. Never tested on real skis when written.
+- `python3 source/test_day.py FOLDER` tests this, the compass and the switches in the panel.
+
+## Compass
+`source/core/turn.js`: the needle makes the map follow the phone's direction and tilt; a second tap faces north. A one-finger drag stops it. Phones without a compass, computers and the Claude artifacts just face north. `toast` (short messages at the top of the map) is here too.

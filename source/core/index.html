@@ -51,6 +51,12 @@ aside>p{margin:0 0 14px;color:var(--mute)}
 <p>Real terrain at true scale, from ⟦html.from⟧.</p>
 <button id="install" hidden>Install as an app</button>
 <div class="views" id="views"></div>
+<div class="sw" id="sw" role="group" aria-label="Map filters">
+<button id="open" aria-pressed="false"><i></i>Open slopes</button>
+<button id="left" aria-pressed="false" title="Fade the pistes you have ticked as skied"><i></i>Left to do</button>
+<button id="wide" aria-pressed="false"><i></i>Wide slopes</button>
+<button id="nodrag" aria-pressed="false" title="Hide drag lifts and use ski plans without them"><i></i>No tire-fesses</button>
+</div>
 <div class="chips" id="diff"></div>
 <div class="chips" id="layers"></div>
 <div class="tabs" role="tablist" id="tabs"></div>
@@ -64,6 +70,7 @@ aside>p{margin:0 0 14px;color:var(--mute)}
 <p>Summits seen from a lift top are calculated, for a very clear day, from anywhere within about 60 m of the top. The panorama stretches heights 3 times. Trees and buildings are ignored, and summits that barely clear a ridge may be hidden in reality.⟦html.reality⟧</p>
 <p>Snow cover is an estimate: ⟦html.snowsrc⟧ Wind, avalanches and snow cannons make real patches differ.</p>
 <p>Not for navigation or avalanche decisions. Check the ⟦html.Check⟧ daily opening status.</p>
+<p>Recording compares your position with the mapped pistes and lifts. GPS is accurate to about 5 to 10 m at best, so where runs lie close together it asks, or records nothing. Check the list at the end of the day.</p>
 <p>Sun and shade are worked out for the exact time and place, from the shape of the ground and the mountains up to 20 km around. They are true to about 15 to 25 m, the detail of the terrain. Clouds are counted by the hour where a forecast is loaded. Shade from trees and buildings is not.</p>
 <p>Sun, moon, planets and about 110 bright stars stand at their true place for the time shown. Sun and moon are drawn larger than life, and the faint stars, the Milky Way’s detail and the cloud shapes are illustrative. On the map the sky is tipped so that you can see it; use Look at the sky for true heights.</p>
 <p>Weather, now and by the hour: a forecast from <a href="https://open-meteo.com/">Open-Meteo</a>, not a measurement. Rain or snow at each height follows from its temperature and humidity.</p>
@@ -154,22 +161,29 @@ table.wx{width:100%;border-collapse:collapse;margin:6px 0 4px}.wx td{padding:7px
 .pl{position:absolute;left:0;top:0;color:#ffeccb;font-size:13px;font-weight:600;pointer-events:none;text-shadow:0 0 4px #0b1530,0 0 3px #0b1530}.pl[hidden]{display:none}
 #gx{position:absolute;left:12px;top:12px;z-index:3;min-height:46px;padding:0 18px;border-radius:8px;background:var(--sun);font-weight:600}#gx[hidden]{display:none}
 #gw{display:none}.gaze #gw{display:block;position:absolute;left:14px;top:64px;color:#fff;font-weight:600;font-size:15px;text-shadow:0 0 5px #0b1530,0 0 4px #0b1530}.gaze .tip.at{pointer-events:none}.gaze #bar,.gaze .tools button:not(#sky),.gaze #key{display:none!important}.gaze .lb:not(.peak){visibility:hidden!important}.skb{display:flex;gap:8px;margin:10px 0 0}.skb button{flex:1;min-height:46px;padding:0 8px;border-radius:7px;background:var(--sun);font-weight:600}.skb button+button{background:#edf1f6}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 14px;flex:none}.sw button{background:#edf2f7!important;width:100%;min-width:0;height:44px!important}.sw button:hover{background:#fff3b8!important}@media(min-width:761px){.sw #open,.sw #wide,.sw #nodrag,.sw #left{font-size:14px;padding:0 6px;gap:6px}}
+#north[aria-pressed=true]{background:#0a84ff}#north[aria-pressed=true] path:last-child{fill:#fff}
+#rec i{display:block;width:18px;height:18px;border-radius:50%;background:#e0182d;margin:auto;box-shadow:0 0 0 3px #fff,0 0 0 5px #e0182d}#rec[aria-pressed=true]{background:#e0182d}#rec[aria-pressed=true] i{background:#fff;box-shadow:none;animation:rec 1.8s ease-in-out infinite}@keyframes rec{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){#rec i{animation:none!important}}
+#toast{pointer-events:auto;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--ink);color:#fff;border-radius:8px;padding:9px 12px;font-size:15px;line-height:1.3;max-width:420px}#toast b{font-weight:600}#toast button{min-height:40px;padding:0 12px;border-radius:6px;background:var(--sun);color:var(--ink);font-weight:600}
+#diary{border:0;padding:0 18px 18px;border-radius:14px;width:min(600px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 24px);overflow-y:auto;color:var(--ink);background:#fff;overscroll-behavior:contain}#diary::backdrop{background:#0b1530a8}#diary header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;padding:14px 0 10px;z-index:1}#diary h2{margin:0;font-size:23px;font-weight:600}#diary h3{margin:14px 0 0;font-size:19px;font-weight:600}#diary button{min-height:44px;padding:0 14px;border-radius:8px;background:#edf2f7;font-weight:600}
+.rc{border-radius:10px;background:#f3f6fa;padding:12px 14px}.rc p{margin:0 0 8px;line-height:1.35}.rc.on{background:#fdecee}.rc.on b i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#e0182d;margin-right:7px}#diary .rc .go{background:#e0182d;color:#fff;width:100%}#diary .rc.on #rs{background:#fff}
+.dd{display:flex;gap:7px;overflow-x:auto;margin:14px -18px 0;padding:2px 18px}.dd button{flex:none}#diary .dd [aria-pressed=true]{background:var(--ink);color:#fff}.dt{margin:2px 0 10px;color:var(--mute)}#dm{position:static!important;display:block;width:100%;border-radius:10px;background:#e9f0f7}
+.dl{list-style:none;margin:8px 0 12px;padding:0}.dl li{display:grid;grid-template-columns:22px 12px minmax(0,1fr) auto 44px;gap:8px;align-items:center;border-bottom:1px solid var(--line);min-height:48px}.dl b{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-weight:600}.dl i{width:12px;height:12px;border-radius:50%;background:var(--c)}.dl span{font-weight:600}.dl small{display:block;font-weight:400;color:var(--mute);font-size:14px}.dl time{font-variant-numeric:tabular-nums;color:var(--mute)}#diary .dl button{background:none;font-size:22px;padding:0;color:var(--mute)}.db{display:flex;flex-wrap:wrap;gap:8px}.db #d3{background:var(--sun)!important}
+#kx{min-height:36px;padding:0 13px;border-radius:6px;background:var(--ink);color:#fff;font-weight:600;font-size:14px}.rl{grid-template-columns:40px minmax(0,1fr)}
 </style>
 <main id="stage" aria-label="3D map. Drag to orbit, right-drag or two fingers to move, scroll or pinch to zoom.">
 <div id="labels"></div><div id="bar">
 <button id="side" aria-expanded="true"><svg viewBox="0 0 22 22" fill="none" stroke="#14233a" stroke-width="2"><rect x="2" y="3" width="18" height="16" rx="2"/><path d="M8.5 3v16"/></svg><span id="sidet">Hide panel</span></button>
-<button id="open" aria-pressed="false"><i></i>Open slopes</button>
-<button id="left" aria-pressed="false" title="Fade the pistes you have ticked as skied"><i></i>Left to do</button>
-<button id="wide" aria-pressed="false"><i></i>Wide slopes</button>
-<button id="nodrag" aria-pressed="false" title="Hide drag lifts and use ski plans without them"><i></i>No tire-fesses</button>
 <div id="me" hidden role="status"><i></i><span id="met"></span></div>
+<div id="toast" hidden role="status"></div>
 <div id="read" hidden></div>
 </div>
-<div id="key" hidden><span id="keyf" hidden></span><span id="keyl" hidden></span><span id="keyd" hidden></span><span id="keyw" hidden></span><span id="keyt"></span> <button id="fresh" hidden>Refresh</button> <a ⟦html.button⟧href="⟦html.station⟧<div class="tools"><button id="north" aria-label="Face north" title="Face north"><svg viewBox="0 0 26 26"><path d="M13 2l5 11h-10z" fill="#d9263a"/><path d="M13 24l5-11h-10z" fill="#b9c4d0"/></svg></button><button id="top" title="View from above">Top</button><button id="ex" title="Stretch heights">1×</button><button id="gps" hidden aria-pressed="false" aria-label="Show where I am" title="Show where I am"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13" cy="13" r="6.5"/><circle cx="13" cy="13" r="2" fill="currentColor"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4"/></svg></button><button id="sky" aria-expanded="false" aria-controls="skyp" aria-label="Day, night and weather"></button></div>
+<div id="key" hidden><span id="keyo" hidden></span><span id="keyf" hidden></span><span id="keyl" hidden></span><span id="keyd" hidden></span><span id="keyw" hidden></span><span id="keyt"></span> <button id="fresh" hidden>Refresh</button> <a ⟦html.button⟧href="⟦html.station⟧<div class="tools"><button id="north" aria-label="Face north" title="Face north"><svg viewBox="0 0 26 26"><path d="M13 2l5 11h-10z" fill="#d9263a"/><path d="M13 24l5-11h-10z" fill="#b9c4d0"/></svg></button><button id="top" title="View from above">Top</button><button id="ex" title="Stretch heights">1×</button><button id="gps" hidden aria-pressed="false" aria-label="Show where I am" title="Show where I am"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13" cy="13" r="6.5"/><circle cx="13" cy="13" r="2" fill="currentColor"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4"/></svg></button><button id="rec" hidden aria-pressed="false"><i></i></button><button id="sky" aria-expanded="false" aria-controls="skyp" aria-label="Day, night and weather"></button></div>
 <button id="sunm" class="tip" hidden></button><button id="moonm" class="tip" hidden></button><span id="pl0" class="pl" hidden>Venus</span><span id="pl1" class="pl" hidden>Jupiter</span><span id="pl2" class="pl" hidden>Mars</span><span id="pl3" class="pl" hidden>Saturn</span><button id="gx" hidden>Back to the map</button><span id="gw"></span>
 <div id="tl"><div id="tt"></div><div class="tw"><div id="te" aria-hidden="true"></div><div id="tk"><i></i></div><input id="tr" type="range" min="-720" max="720" step="5" value="0" aria-label="Time, up to 12 hours before or after now"></div><button id="tn" disabled>Now</button></div>
 <section id="skyp" hidden aria-label="Day, night and weather"></section>
 <section id="card" hidden></section>
+<dialog id="diary" aria-label="My ski days"></dialog>
 <div id="now" hidden><span id="nowt"></span><button id="stop">Stop</button></div>
 <div id="sheet" hidden aria-label="Resort piste map. Drag to move, pinch or scroll to zoom."><img id="paper" alt="Resort piste map" draggable="false"><div class="sb"><button id="sheetout" aria-label="Zoom out">−</button><button id="sheetin" aria-label="Zoom in">+</button><button id="sheetx">Back to 3D</button></div></div>
 <div id="pano" hidden aria-label="Panorama from the top of the lift. Drag to look around."><canvas id="panoc"></canvas><div class="sb"><button id="panog" aria-pressed="false" hidden>Follow phone</button><button id="panoout" aria-label="Zoom out">−</button><button id="panoin" aria-label="Zoom in">+</button><button id="panox">Back to 3D</button></div><div id="panof"><p id="panot" role="status"></p><div id="panol"></div></div></div>
