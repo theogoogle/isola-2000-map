@@ -587,7 +587,10 @@ const setLeft = v => { leftOnly = v; $('left').setAttribute('aria-pressed', v); 
 $('left').onclick = () => setLeft(!leftOnly);
 
 /* ---------- no drag lifts (tire-fesses) ---------- */
-const keyOn = () => { $('key').hidden = !status && !roomy && !calmLifts && !leftOnly && !favOnly && !dayOnly; };
+/* the box at the bottom of the map. Closed with its cross, for all resorts, until the i is tapped; a past day being shown opens it, as it holds the way back */
+let keyShut = false; try { keyShut = localStorage.getItem('ski-key') === '0'; } catch (e) {}
+const keyOn = () => { const any = status || roomy || calmLifts || leftOnly || favOnly || dayOnly; $('key').hidden = !any || keyShut && !dayOnly; $('keyi').hidden = !any || !$('key').hidden; $('keyx').hidden = !!dayOnly; sig = ''; };
+const shutKey = v => { keyShut = v; try { localStorage.setItem('ski-key', v ? '0' : '1'); } catch (e) {} keyOn(); }; $('keyx').onclick = () => { shutKey(true); $('keyi').focus({preventScroll:true}); }; $('keyi').onclick = () => { shutKey(false); $('keyx').focus({preventScroll:true}); };
 const setCalm = v => { calmLifts = v; $('nodrag').setAttribute('aria-pressed', v); $('keyd').hidden = !v; keyOn(); dragParts.forEach(m => { m.visible = !v; }); plans = by('plan').filter(p => !!p.nd === v); try { localStorage.setItem('⟦id⟧-nodrag', v ? '1' : ''); } catch (e) {}
   if (sel && away(sel)) pick(null); if (trip) { planAt = [planAt[0], -1]; showWay(trip.from, trip.target); } else if (best) { planAt = [planAt[0], -1]; showBest(best.from.home ? null : best.from); } else if (plan) openPlan(planAt[0], -1); else { planAt = [planAt[0], -1]; paint(); rows(); if (sel && !ski) pick(sel, false); } sig = ''; };
 $('nodrag').onclick = () => { stopSki(); setCalm(!calmLifts); };
@@ -598,7 +601,7 @@ favText(); leftText(); try { if (localStorage.getItem('⟦id⟧-left')) setLeft(
 /* ---------- open and closed ---------- */
 const setStatus = v => { status = v; $('open').setAttribute('aria-pressed', v); keyOn(); $('keyt').hidden = !v; shutCable.color.set(v ? 0x8b95a3 : 0x6a2bd0); L.forEach(l => { if (l.cls === 'piste' || l.cls === 'lift') l.e.classList.toggle('shut', shut(l.o)); }); paint(); sig = ''; };
 $('open').onclick = () => setStatus(!status);
-const keyText = () => { const n = a => `${a.filter(o => o.st === 1).length} of ${a.length}`; const m = new Date(); m.setHours(9, 20, 0, 0); const late = !bul.old && Date.now() > +m && new Date(bul.at) < m.setHours(9, 0, 0, 0); $('keyt').textContent = (bul.old ? 'Out of date. ' : late ? `This is an older bulletin, not today’s. ${LIVE ? 'Press Refresh. ' : ''}` : '') + `Coloured: open or due to open, ${bul.day}. Grey: closed or not ⟦js.closed⟧${n(pistes)} mapped pistes${lifts.some(o => o.nu) ? '. The bulletin has no lift status' : ` and ${n(lifts)} lifts`}. ⟦js.lifts⟧Bulletin of ${bul.when}. `; };
+const keyText = () => { const n = a => `${a.filter(o => o.st === 1).length} of ${a.length}`; const m = new Date(); m.setHours(9, 20, 0, 0); const late = !bul.old && Date.now() > +m && new Date(bul.at) < m.setHours(9, 0, 0, 0); $('keyi').classList.toggle('old', !!(bul.old || late)); $('keyt').textContent = (bul.old ? 'Out of date. ' : late ? `This is an older bulletin, not today’s. ${LIVE ? 'Press Refresh. ' : ''}` : '') + `Coloured: open or due to open, ${bul.day}. Grey: closed or not ⟦js.closed⟧${n(pistes)} mapped pistes${lifts.some(o => o.nu) ? '. The bulletin has no lift status' : ` and ${n(lifts)} lifts`}. ⟦js.lifts⟧Bulletin of ${bul.when}. `; };
 keyText();
 setStatus(status);
 try { if (localStorage.getItem('⟦id⟧-nodrag')) setCalm(true); } catch (e) {}

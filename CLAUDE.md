@@ -41,6 +41,8 @@ The app reads the resorts' bulletin pages live, through the public page reader r
 
 If that fails, Isola and Tignes use `status.json` on the `data` branch, written by `tools/bulletin.mjs` and `.github/workflows/bulletin.yml`, which are separate in each repository. GitHub's timer proved unreliable (about one run a day, hours late), so this copy is only a fallback. A change to the page format must be made in `source/core/app.js` and in both `tools/bulletin.mjs`.
 
+The box at the bottom of the map (`#key`: bulletin time, colours, Refresh) closes with its cross and comes back with the i (`keyOn`, `shutKey`, `ski-key` in the browser, for all resorts). The i has an orange dot when the bulletin is old. `python3 source/test_key.py FOLDER` tests this.
+
 ## My place
 `placeHome`, `findPlace` and `homeForm` in `source/core/app.js`. The pin is set by tapping the map or by address: data.geopf.fr (IGN, French addresses) and nominatim.openstreetmap.org (hotels, residences, Austria), only when Find is pressed. `towns` in the slots lists the communes added to a French address that is not found on its own. Kept in the browser only (`⟦id⟧-home`), never in this repository. The Claude artifacts can't fetch, so they offer the pin only. `python3 source/test_home.py FOLDER` tests this.
 
