@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T16:13",
+ "at": "2027-01-01T16:42",
  "items": {
   "lift": {
    "TSD COMBE GROSSE": {
@@ -34,12 +34,12 @@
     "z": "17:15"
    },
    "TC MERCANTOUR": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:00",
     "z": "16:30"
    },
    "TSF MARMOTTES": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:30",
     "z": "16:30"
    },
@@ -67,7 +67,7 @@
     "z": "16:00"
    },
    "TSF MERLIER": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:30",
     "z": "16:15"
    },
@@ -85,7 +85,7 @@
    "FUNI EXPRESS": {
     "s": "opened",
     "a": "08:30",
-    "z": "22:00"
+    "z": "23:59"
    }
   },
   "piste": {
@@ -193,21 +193,21 @@
     "c": "green"
    },
    "AVENUE": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:00",
     "z": "16:40",
     "g": 1,
     "c": "blue"
    },
    "BAISSE CABANE": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:00",
     "z": "16:40",
     "g": 1,
     "c": "blue"
    },
    "CHAMOIS CHAPLAND": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:00",
     "z": "16:40",
     "g": 1,
@@ -221,7 +221,7 @@
     "c": "blue"
    },
    "ECUREUIL": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:15",
     "z": "16:40",
     "g": 1,
@@ -242,14 +242,14 @@
     "c": "blue"
    },
    "TETRAS": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:00",
     "z": "16:40",
     "g": 1,
     "c": "blue"
    },
    "BLANCHON": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:00",
     "z": "16:30",
     "g": 1,
@@ -268,7 +268,7 @@
     "c": "red"
    },
    "PISTE DE COMPETITION": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:00",
     "z": "16:30",
     "g": 1,
@@ -289,7 +289,7 @@
     "c": "red"
    },
    "ACCES GENISSERIE": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:00",
     "z": "16:30",
     "g": 1,
@@ -343,14 +343,14 @@
     "c": "red"
    },
    "GYPAETE": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:30",
     "z": "16:15",
     "g": 1,
     "c": "red"
    },
    "MERLIER": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:30",
     "z": "16:15",
     "g": 1,
@@ -403,13 +403,13 @@
     "g": 1
    },
    "MEDIUM PARK": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:00",
     "z": "16:30",
     "g": 1
    },
    "BOARDERCROSS": {
-    "s": "opened",
+    "s": "scheduled",
     "a": "09:00",
     "z": "16:30",
     "g": 1
@@ -427,5 +427,5 @@
    }
   }
  },
- "read": "2026-12-31T15:13:36.319Z"
+ "read": "2027-01-01T15:44:03.683Z"
 }
