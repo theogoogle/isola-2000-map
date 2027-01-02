@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T16:42",
+ "at": "2027-01-02T15:23",
  "items": {
   "lift": {
    "TSD COMBE GROSSE": {
@@ -13,7 +13,9 @@
     "z": "16:15"
    },
    "TK BELVEDERE": {
-    "s": "opened"
+    "s": "opened",
+    "a": "09:15",
+    "z": "16:50"
    },
    "TK CHASTILLON": {
     "s": "opened",
@@ -34,17 +36,19 @@
     "z": "17:15"
    },
    "TC MERCANTOUR": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:30"
    },
    "TSF MARMOTTES": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:30"
    },
    "TK PARCS": {
-    "s": "scheduled"
+    "s": "opened",
+    "a": "09:20",
+    "z": "17:15"
    },
    "TK PLATEAU": {
     "s": "opened",
@@ -62,23 +66,23 @@
     "z": "16:45"
    },
    "TSF MENE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:00"
    },
    "TSF MERLIER": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:15"
    },
    "TSF SISTRON": {
-    "s": "scheduled",
+    "s": "closed",
     "a": "09:30",
     "z": "15:45",
     "m": "VENT FORT"
    },
    "TK SAINT SAUVEUR": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:00"
    },
@@ -193,21 +197,21 @@
     "c": "green"
    },
    "AVENUE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:40",
     "g": 1,
     "c": "blue"
    },
    "BAISSE CABANE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:40",
     "g": 1,
     "c": "blue"
    },
    "CHAMOIS CHAPLAND": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:40",
     "g": 1,
@@ -221,7 +225,7 @@
     "c": "blue"
    },
    "ECUREUIL": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:40",
     "g": 1,
@@ -242,14 +246,14 @@
     "c": "blue"
    },
    "TETRAS": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:40",
     "g": 1,
     "c": "blue"
    },
    "BLANCHON": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:30",
     "g": 1,
@@ -263,19 +267,21 @@
     "c": "red"
    },
    "PISTE A GEANTS": {
-    "s": "scheduled",
+    "s": "opened",
+    "a": "09:20",
+    "z": "17:15",
     "g": 1,
     "c": "red"
    },
    "PISTE DE COMPETITION": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:30",
     "g": 1,
     "c": "red"
    },
    "SAPINS": {
-    "s": "closed",
+    "s": "opened",
     "a": "09:20",
     "z": "17:15",
     "g": 0,
@@ -289,21 +295,21 @@
     "c": "red"
    },
    "ACCES GENISSERIE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:30",
     "g": 1,
     "c": "green"
    },
    "CLAIRIERE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:00",
     "g": 1,
     "c": "blue"
    },
    "SAINT SAUVEUR": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:00",
     "g": 1,
@@ -337,33 +343,33 @@
     "c": "red"
    },
    "CLOUTAS": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:00",
     "c": "red"
    },
    "GYPAETE": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:15",
     "g": 1,
     "c": "red"
    },
    "MERLIER": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:30",
     "z": "16:15",
     "g": 1,
     "c": "red"
    },
    "MYRTILLES": {
-    "s": "closed",
+    "s": "opened",
     "a": "09:15",
     "z": "16:45",
     "c": "red"
    },
    "SISTRON": {
-    "s": "scheduled",
+    "s": "closed",
     "a": "09:30",
     "z": "15:45",
     "m": "VENT FORT",
@@ -383,7 +389,7 @@
     "c": "black"
    },
    "SUPER VALLON": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:15",
     "z": "16:00",
     "c": "black"
@@ -403,13 +409,13 @@
     "g": 1
    },
    "MEDIUM PARK": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:30",
     "g": 1
    },
    "BOARDERCROSS": {
-    "s": "scheduled",
+    "s": "opened",
     "a": "09:00",
     "z": "16:30",
     "g": 1
@@ -427,5 +433,5 @@
    }
   }
  },
- "read": "2027-01-01T15:44:03.683Z"
+ "read": "2027-01-02T14:23:19.872Z"
 }
