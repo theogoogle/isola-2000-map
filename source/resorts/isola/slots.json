@@ -1,6 +1,6 @@
 {
  "js.NX": "480, NY = 386, WX = 7195.97, WY = 5778.09",
- "js.json": "601e3, 'forest.json':24e3, 'resort.json':503982}; let got = 0;\nconst",
+ "js.json": "601e3, 'forest.json':24e3, 'resort.json':500707}; let got = 0;\nconst",
  "js.Error": ");\n  if (!r.body) return r.json();\n  ",
  "js.textContent": "`Loading the mountain… ${",
  "js.round": "11280))}%`",

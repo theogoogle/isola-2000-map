@@ -27,6 +27,9 @@ All of it is built from `source/` in this repository. `index.html`, `sw.js`, `ve
 ## Adding a resort
 `source/data/`: `config.py` (official names, colours, bulletin keys, planner settings), then `bake.py RESORT RAW`, `plan.py RESORT`, `views.py RESORT RAW`, `lifts.py` (seats, bubbles, button or T-bar, tunnels), `wide.py` (mountains around the map), `food.py RAW.json` (food and WC), in that order, then `slots.py`. RAW holds elevation and map extracts (IGN RGE ALTI and BD TOPO in France, OpenStreetMap, Terrain Tiles in Austria), which are not in the repository. Add the id to `RES` in `build.py`, `RESORTS` in `core/app.js`, the redirect in `build.py` and the list in `core/loader.html`.
 
+## Correcting a piste by hand
+`source/data/redraw.py` redraws pistes that OpenStreetMap has wrong and works out their figures and the ski plans again. Isola, 2 January 2027: Levant, Louveteau and Chapelle follow the official map. Running `bake.py` or taking new OpenStreetMap data brings the old lines back, so run it again after that.
+
 ## Privacy
 This repository is public. The chalet's street address must not be in it. The private Isola artifact shows it: its `private.json` file holds the values to pass to `--private`. Never commit that file.
 
@@ -64,12 +67,13 @@ The ground is painted from Météo-France's off-piste snow depths, given at 1,50
 - `gaze.js`: the sky view (`startGaze`), from the top of an open lift near the middle of the map or from My place, with the day's paths of sun and moon and the mountains around (`farM`, from `wide`); and the sun and moon pointers (`stepTips`).
 - `sun.js`: `castFor` sweeps the terrain away from the sun, after the wider terrain (`wide` in `resort.json`: 160 m cells, 20 km around, from Terrain Tiles by `source/data/wide.py`). `sunny` answers for one point; `sunCurve` gives a piste's sun hours. Everything is shown in resort time (`TZ`).
 - The slider sets `off`, in minutes from now, up to 12 h each way. 0 is live.
+- The play button beside the slider (`startPlay` in `weather.js`) runs from the shown time to +12 h at 30 minutes a second. Between two forecast hours the weather is mixed (`blend`), and `#wcap` says what is shown. `python3 source/test_play.py FOLDER` tests this.
 - Clouds: `AIR.cloud` is the share of the sky covered at the shown time (null when unknown or switched off), `AIR.beam` how much direct sun is left: at 0 no shadow is cast. `cloudAt` gives the hours of a piste card. Percentages stay the geometry; the text says when clouds hide the sun.
 - Open-Meteo: `readWx` asks for the bottom, middle and top of the lifts, now and by the hour. `wxFor` picks the hour shown. `digest` finds the rain and snow limit from the wet-bulb temperature. The Claude artifacts can't fetch, so they show sun and shade but no weather.
 - `python3 source/test_sky.py FOLDER` tests all this against separate calculations. `window.__now` sets the clock in tests.
 
 ## Share of the resort skied
-`pctText` and `doneHTML` in `source/core/app.js`: ticked pistes over all mapped pistes (open or not), in total under the resort’s name and by colour in the Pistes tab. By number of pistes, not length. `python3 source/test_pct.py FOLDER` tests this.
+`pctText` and `doneHTML` in `source/core/app.js`: ticked pistes over all mapped pistes (open or not), in total under the resort’s name and by colour in the Pistes tab. `openDone` gives the same for the pistes open or due to open in the bulletin, when it is not out of date. By number of pistes, not length. `python3 source/test_pct.py FOLDER` tests this.
 
 ## Recording the day
 `source/core/diary.js`. Off until asked for with the red button, and for one day at a time (`ski-rec` in the browser's storage holds the date, for all resorts).
