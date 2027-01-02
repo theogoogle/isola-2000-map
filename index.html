@@ -68,7 +68,7 @@ aside>p{margin:0 0 14px;color:var(--mute)}
 <p>The resort counts 45 pistes and 120 km. OpenStreetMap has 42 of the 45 by name as centre lines, plus the Front de Neige area; the lengths here come from those lines, so they add up to less.</p>
 <p>Not mapped by name: Piste de Compétition and Accès Chalets Mercantour. Coq and Accès Méné are on the map but not in the resort’s list.</p>
 <p>425 of 493 buildings have a surveyed height; the rest, mostly small huts and buildings in Italy, are drawn at 4 m or less. Roof shapes, colours and individual trees are illustrative.</p>
-<p>Piste colours follow the resort’s bulletin of 26 December 2026.</p>
+<p>Piste colours follow the resort’s bulletin of 2 January 2027. Levant, Louveteau and Chapelle were redrawn from the resort’s official map.</p>
 <p>Room to turn is measured from forest edges, buildings, roads and steep side slopes, up to 120 m. It is not the groomed width, which the resort does not publish.</p>
 <p>The drive to Nice is IGN’s fastest route, without traffic or snow.</p>
 <p>Car parks and charging points: OpenStreetMap, with P1 and P2 marked as free. Signs on site take priority.</p>
@@ -4400,7 +4400,7 @@ setAir(); load.remove(); refresh(); refreshWx(); refreshSnow(); window.__map = {
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === '127.0.0.1') navigator.serviceWorker.register('sw.js').catch(() => 0);
 { let ask = null; const b = document.getElementById('install'); addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; b.hidden = false; }); addEventListener('appinstalled', () => { b.hidden = true; }); b.onclick = async () => { if (!ask) return; ask.prompt(); await ask.userChoice; ask = null; b.hidden = true; }; }
-{ const MINE = "6f41998ecd97", b = document.getElementById('update'); let last = Date.now();
+{ const MINE = "511c8dac8660", b = document.getElementById('update'); let last = Date.now();
   const look = async () => { if (Date.now() - last < 60000) return; last = Date.now(); try { const j = await (await fetch('version.json?t=' + last, {cache:'no-store'})).json(); if (typeof j.v === 'string' && j.v !== MINE) b.hidden = false; } catch (e) {} };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') look(); }); setInterval(look, 900000); setTimeout(() => { last = 0; look(); }, 8000); b.onclick = () => { b.textContent = 'Updating…'; location.reload(); }; }
 /* keeps the other resorts on the phone too, once this one is up, so that switching works without signal */
